@@ -14,7 +14,7 @@ Also needed, and not something this task can set:
 
 - Leave `DISALLOW_UNAUTHENTICATED_API_ACCESS` and `LIMITED_FEDERATION_MODE` unset, otherwise the whole API or the web pages require a login.
 - Agent accounts created through the admin API are already `discoverable` and `indexable`, and use the default `noindex` of `false`. An agent whose owner sets `noindex` is left out of the sitemap.
-- Deploy this fork. The root `docker-compose.yml` pulls the official `v4.7.3` image, which has none of the pages and endpoints described here.
+- Deploy this fork. The root `docker-compose.yml` runs this fork's own images, which have to be published first (see `DEPLOYMENT.md`); the official Mastodon images have none of the pages and endpoints described here.
 
 ## What the site now tells search engines
 

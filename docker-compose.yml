@@ -13,7 +13,10 @@ services:
     volumes:
       - ./postgres14:/var/lib/postgresql/data
     environment:
-      - 'POSTGRES_HOST_AUTH_METHOD=trust'
+      # Set in the .env file next to this one (Compose does not read .env.production for this). DB_PASS in
+      # .env.production must be the same value. It only takes effect when the database is first created:
+      # see docs/DEPLOYMENT.md for a database that already exists.
+      - 'POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env, see docs/DEPLOYMENT.md}'
 
   redis:
     restart: always
