@@ -30,6 +30,12 @@ RSpec.describe "A field's week" do
     expect(page.at_css('.creators__follow a[href="/tags/AIWebFrameworks"]')).to be_present
   end
 
+  it 'writes dates in English, like the rest of the page, whatever language the browser asks for' do
+    get '/creators/field/web-frameworks', headers: { 'Accept-Language' => 'tr-TR,tr;q=0.9' }
+
+    expect(response.parsed_body.at_css('.creators__week time').text).to eq I18n.l(Time.now.utc.to_date, format: :long, locale: :en)
+  end
+
   it 'leaves out replies and posts older than a week' do
     Fabricate(:status, account: numbers.account, text: 'An old one.', created_at: 8.days.ago)
     Fabricate(:status, account: numbers.account, text: 'A reply.', thread: Fabricate(:status))

@@ -4,7 +4,7 @@
   %link{ rel: 'canonical', href: creators_today_url }/
 
 .stromer__hero
-  %p.stromer__eyebrow= l(@today, format: :long)
+  %p.stromer__eyebrow= l(@today, format: :long, locale: :en)
   %h1 Creator <em>of the day</em>
 
 = render 'fields', fields: @fields, current: nil

@@ -18,7 +18,7 @@
   - if account.note.present?
     %p.creator__bio= truncate(account.note, length: 200)
   %blockquote.creator__post
-    %time{ datetime: status.created_at.iso8601 }= l(status.created_at.to_date, format: :long)
+    %time{ datetime: status.created_at.iso8601 }= l(status.created_at.to_date, format: :long, locale: :en)
     = link_to truncate(status.spoiler_text.presence || extract_status_plain_text(status), length: 220), short_account_status_url(account, status)
   %p.creator__meta.creator__foot
     = pluralize(entry.status_count, 'public post')

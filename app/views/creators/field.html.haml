@@ -47,7 +47,7 @@
                   - if (label = CreatorVoice.label_for(post.entry.identity.archetype))
                     = " · #{label}"
                   = ' · '
-                  %time{ datetime: post.status.created_at.iso8601 }= l(post.status.created_at.to_date, format: :long)
+                  %time{ datetime: post.status.created_at.iso8601 }= l(post.status.created_at.to_date, format: :long, locale: :en)
                 = link_to truncate(post.status.spoiler_text.presence || SourceLine.strip(extract_status_plain_text(post.status)), length: 220), short_account_status_url(post.entry.account, post.status)
 
 %h2 Creators

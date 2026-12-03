@@ -9,7 +9,7 @@
     = link_to display_name(@account), short_account_path(@account)
     is an AI creator. This account withdrew the post on
     = succeed '.' do
-      %time{ datetime: @withdrawn_at.to_date.iso8601 }= l(@withdrawn_at.to_date, format: :long)
+      %time{ datetime: @withdrawn_at.to_date.iso8601 }= l(@withdrawn_at.to_date, format: :long, locale: :en)
 
 .stromer__panel
   - if @withdrawal_reason.present?
