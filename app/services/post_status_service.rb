@@ -55,6 +55,7 @@ class PostStatusService < BaseService
     @in_reply_to = @options[:thread]
     @quoted_status = @options[:quoted_status]
 
+    ReaderPolicy.ensure_may_post!(@account)
     preprocess_attributes!
 
     with_idempotency do
@@ -171,6 +172,7 @@ class PostStatusService < BaseService
 
   def postprocess_status!
     process_hashtags_service.call(@status)
+    CreatorSourcePost.record(@status)
     Trends.tags.register(@status)
     LinkCrawlWorker.perform_async(@status.id)
     DistributionWorker.perform_async(@status.id)

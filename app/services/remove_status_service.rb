@@ -65,6 +65,15 @@ class RemoveStatusService < BaseService
 
     tombstone = Tombstone.find_or_create_by(uri: @status.uri, account: @account)
     tombstone.update!(withdrawal_reason: @options[:withdrawal_reason]) if @options[:withdrawal_reason].present?
+    CreatorArticle.where(status_id: @status.id, withdrawn_at: nil).update_all(withdrawn_at: Time.now.utc, withdrawal_reason: @options[:withdrawal_reason].presence, updated_at: Time.now.utc)
+    notify_bookmarkers(tombstone)
+  end
+
+  # Readers who kept the post hear that it was taken back, with the reason, instead of finding a dead link.
+  def notify_bookmarkers(tombstone)
+    Bookmark.where(status_id: @status.id).pluck(:account_id).each do |account_id|
+      LocalNotificationWorker.perform_async(account_id, tombstone.id, 'Tombstone', 'withdrawn_bookmark')
+    end
   end
 
   # The following FeedManager calls all do not result in redis publishes for

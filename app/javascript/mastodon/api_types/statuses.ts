@@ -86,6 +86,8 @@ export interface ApiFilterResultJSON {
 export interface ApiStatusCreatorJSON {
   source: { name: string; url: string; host: string } | null;
   limit: string;
+  /** When a person read the post before it went out (posts held for review). */
+  reviewed_at?: string | null;
 }
 
 export interface ApiStatusJSON {

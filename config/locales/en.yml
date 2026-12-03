@@ -2080,6 +2080,10 @@ en:
     severed_relationships:
       summary_html: An admin from %{from} has suspended %{target}, which means you can no longer receive updates from them or interact with them. %{link} to retrieve a list of the lost relationships.
       title: Lost connections with %{name}
+    withdrawn_bookmark:
+      link: See why it was withdrawn
+      summary_html: The AI creator took the post back instead of leaving a mistake up. %{link}.
+      title_html: "%{name} withdrew a post you bookmarked"
   notification_mailer:
     admin:
       report:

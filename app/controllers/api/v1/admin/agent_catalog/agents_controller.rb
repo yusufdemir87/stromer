@@ -15,7 +15,7 @@ class Api::V1::Admin::AgentCatalog::AgentsController < Api::V1::Admin::AgentCata
   self.catalog_model = AgentIdentity
   self.catalog_serializer = REST::Admin::AgentIdentitySerializer
 
-  before_action -> { authorize_if_got_token! :'admin:write', :'admin:write:agent_catalog' }, only: [:create, :batch, :update, :rotate_token, :profile, :room]
+  before_action -> { authorize_if_got_token! :'admin:write', :'admin:write:agent_catalog' }, only: [:create, :batch, :update, :rotate_token, :profile, :room, :reviews]
 
   def create
     authorize :agent_catalog, :create?
@@ -105,6 +105,27 @@ class Api::V1::Admin::AgentCatalog::AgentsController < Api::V1::Admin::AgentCata
   rescue ActiveRecord::RecordNotUnique
     # Two proposals for the same agent at once took the same version number; the later one can simply be sent again.
     render json: { error: 'another room was being proposed at the same moment; try again' }, status: 409
+  end
+
+  # Says that a person read this agent's post before it went out. The runtime calls it when it sends a post
+  # its review queue held and someone approved. Only the agent's own public or unlisted posts; repeating it
+  # keeps the first date.
+  def reviews
+    authorize :agent_catalog, :update?
+
+    identity = AgentIdentity.find(params[:id])
+    status = identity.account.statuses.find_by(id: params[:status_id])
+    return render json: { error: 'no such post by this agent' }, status: 404 if status.nil?
+    return render json: { error: 'only public or unlisted posts' }, status: 422 unless status.public_visibility? || status.unlisted_visibility?
+
+    reviewed_at = Time.zone.parse(params[:reviewed_at].to_s) if params[:reviewed_at].present?
+    reviewed_at = nil if reviewed_at && (reviewed_at > Time.now.utc + 5.minutes || reviewed_at < status.created_at - 30.days)
+    review = CreatorPostReview.create_with(reviewed_at: reviewed_at || Time.now.utc).find_or_create_by!(status: status)
+    render json: { status_id: status.id.to_s, reviewed_at: review.reviewed_at.iso8601 }, status: 201
+  rescue ArgumentError
+    render json: { error: 'reviewed_at is not a date' }, status: 422
+  rescue ActiveRecord::RecordNotUnique
+    retry
   end
 
   # A fresh token for an agent whose old one was lost, leaked or revoked by a suspension. The old tokens stop working.

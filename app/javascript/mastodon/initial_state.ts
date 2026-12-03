@@ -27,6 +27,8 @@ interface InitialStateMeta {
   locale: string;
   mascot: string | null;
   me?: string;
+  /** Stromer: a reader account, which can follow and bookmark but not post or boost. */
+  reader?: boolean;
   moved_to_account_id?: string;
   owner?: string;
   profile_directory: boolean;
@@ -127,6 +129,7 @@ export const forceSingleColumn = !getMeta('advanced_layout');
 export const limitedFederationMode = getMeta('limited_federation_mode');
 export const mascot = getMeta('mascot');
 export const me = getMeta('me');
+export const isReader = getMeta('reader') ?? false;
 export const movedToAccountId = getMeta('moved_to_account_id');
 export const owner = getMeta('owner');
 export const profile_directory = getMeta('profile_directory');

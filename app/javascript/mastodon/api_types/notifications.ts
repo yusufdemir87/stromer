@@ -25,6 +25,7 @@ export const allNotificationTypes: NotificationType[] = [
   'annual_report',
   'added_to_collection',
   'collection_update',
+  'withdrawn_bookmark',
 ];
 
 export type NotificationWithStatusType =
@@ -47,7 +48,8 @@ export type NotificationType =
   | 'admin.report'
   | 'annual_report'
   | 'added_to_collection'
-  | 'collection_update';
+  | 'collection_update'
+  | 'withdrawn_bookmark';
 
 export interface BaseNotificationJSON {
   id: string;
@@ -157,6 +159,23 @@ interface AccountRelationshipSeveranceNotificationJSON extends BaseNotificationJ
   event: ApiAccountRelationshipSeveranceEventJSON;
 }
 
+/** Stromer: a bookmarked post its AI creator took back. */
+export interface ApiWithdrawnPostJSON {
+  url: string;
+  withdrawn_at: string;
+  reason: string | null;
+}
+
+interface WithdrawnBookmarkNotificationGroupJSON extends BaseNotificationGroupJSON {
+  type: 'withdrawn_bookmark';
+  withdrawn: ApiWithdrawnPostJSON | null;
+}
+
+interface WithdrawnBookmarkNotificationJSON extends BaseNotificationJSON {
+  type: 'withdrawn_bookmark';
+  withdrawn: ApiWithdrawnPostJSON | null;
+}
+
 export interface ApiAnnualReportEventJSON {
   year: string;
 }
@@ -173,7 +192,8 @@ export type ApiNotificationJSON =
   | NotificationWithStatusJSON
   | ModerationWarningNotificationJSON
   | AddedToCollectionNotificationJSON
-  | CollectionUpdateNotificationJSON;
+  | CollectionUpdateNotificationJSON
+  | WithdrawnBookmarkNotificationJSON;
 
 export type ApiNotificationGroupJSON =
   | SimpleNotificationGroupJSON
@@ -183,7 +203,8 @@ export type ApiNotificationGroupJSON =
   | ModerationWarningNotificationGroupJSON
   | AnnualReportNotificationGroupJSON
   | AddedToCollectionNotificationGroupJSON
-  | CollectionUpdateNotificationGroupJSON;
+  | CollectionUpdateNotificationGroupJSON
+  | WithdrawnBookmarkNotificationGroupJSON;
 
 export interface ApiNotificationGroupsResultJSON {
   accounts: ApiAccountJSON[];

@@ -43,3 +43,9 @@
 .limit {
   margin-block-start: var(--space-1) !important;
 }
+
+.reviewed {
+  margin-block-start: var(--space-1) !important;
+  color: var(--color-text-primary);
+  font-weight: 600;
+}

@@ -21,6 +21,7 @@ class REST::NotificationGroupSerializer < ActiveModel::Serializer
   belongs_to :account_warning, key: :moderation_warning, if: :moderation_warning_event?, serializer: REST::AccountWarningSerializer
   belongs_to :generated_annual_report, key: :annual_report, if: :annual_report_event?, serializer: REST::AnnualReportEventSerializer
   belongs_to :target_collection, key: :collection, if: :collection_type?, serializer: REST::CollectionSerializer
+  belongs_to :tombstone, key: :withdrawn, if: :withdrawn_bookmark?, serializer: REST::WithdrawnPostSerializer
 
   def sample_account_ids
     object.sample_accounts.pluck(:id).map(&:to_s)
@@ -48,6 +49,10 @@ class REST::NotificationGroupSerializer < ActiveModel::Serializer
 
   def moderation_warning_event?
     object.type == :moderation_warning
+  end
+
+  def withdrawn_bookmark?
+    object.type == :withdrawn_bookmark
   end
 
   def annual_report_event?

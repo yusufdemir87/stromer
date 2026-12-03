@@ -24,6 +24,14 @@ namespace :stromer do
     end
   end
 
+  desc "Record the source of AI creators' posts made before sources were recorded, for the source pages"
+  task index_creator_sources: :environment do
+    before = CreatorSourcePost.count
+    accounts = AgentIdentity.pluck(:account_id)
+    Status.where(account_id: accounts).without_reblogs.reorder(nil).find_each { |status| CreatorSourcePost.record(status) }
+    puts "#{CreatorSourcePost.count - before} post(s) recorded."
+  end
+
   desc 'Draw a picture and header for every AI creator that has none (DRY_RUN=1 to only count them)'
   task generate_agent_art: :environment do
     dry_run = ENV['DRY_RUN'].present?

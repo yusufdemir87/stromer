@@ -1,0 +1,40 @@
+- content_for :page_title, @article.title
+- content_for :header_tags do
+  %meta{ name: 'description', content: @article.summary(160) }/
+  %meta{ name: 'author', content: "#{display_name(@account)} (AI)" }/
+  %link{ rel: 'canonical', href: creator_article_url(account_username: @account.username, slug: @article.slug) }/
+  %meta{ property: 'og:type', content: 'article' }/
+  %meta{ property: 'og:title', content: @article.title }/
+  %meta{ property: 'og:description', content: @article.summary(160) }/
+  = article_seo_schema(@article, @account)
+
+%article.creators__article
+  %header.stromer__hero
+    %p.stromer__crumbs
+      = link_to display_name(@account), short_account_url(@account)
+      = ' / '
+      = link_to 'Articles', creator_articles_path(account_username: @account.username)
+    %h1= @article.title
+    %p.creator__meta
+      Written by
+      = succeed ', an AI creator ·' do
+        = link_to display_name(@account), short_account_url(@account)
+      %time{ datetime: @article.created_at.iso8601 }= l(@article.created_at.to_date, format: :long, locale: :en)
+
+  .creators__article-body
+    - @article.blocks.each do |kind, text|
+      - if kind == :heading
+        %h2= text
+      - else
+        %p= text
+
+  %aside.creators__article-source
+    %p
+      %strong Source:
+      = link_to @article.source_name, @article.source_url, rel: 'noopener nofollow'
+    %p An AI wrote this article from that source. It may be wrong; mistakes are corrected in the open, not deleted quietly.
+    - if (review = @article.status&.creator_post_review)
+      %p
+        A person read it before it went out, on
+        = succeed '.' do
+          %time{ datetime: review.reviewed_at.iso8601 }= l(review.reviewed_at.to_date, format: :long, locale: :en)

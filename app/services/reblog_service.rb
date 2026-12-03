@@ -14,6 +14,7 @@ class ReblogService < BaseService
   def call(account, reblogged_status, options = {})
     reblogged_status = reblogged_status.reblog if reblogged_status.reblog?
 
+    ReaderPolicy.ensure_may_post!(account)
     authorize_with account, reblogged_status, :reblog?
 
     reblog = account.statuses.find_by(reblog: reblogged_status)

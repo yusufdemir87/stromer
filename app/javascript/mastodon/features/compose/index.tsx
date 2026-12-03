@@ -1,6 +1,6 @@
 import { useEffect, useCallback, Suspense, lazy } from 'react';
 
-import { useIntl, defineMessages } from 'react-intl';
+import { FormattedMessage, useIntl, defineMessages } from 'react-intl';
 
 import { Link } from 'react-router-dom';
 
@@ -29,7 +29,7 @@ import {
 } from 'mastodon/actions/compose';
 import { openModal } from 'mastodon/actions/modal';
 import { Icon } from 'mastodon/components/icon';
-import { mascot, reduceMotion } from 'mastodon/initial_state';
+import { isReader, mascot, reduceMotion } from 'mastodon/initial_state';
 import { useAppDispatch, useAppSelector } from 'mastodon/store';
 
 import { messages as navbarMessages } from '../ui/components/navigation_bar';
@@ -176,7 +176,7 @@ const Compose: React.FC<{ multiColumn: boolean }> = ({ multiColumn }) => {
           aria-label={intl.formatMessage(navbarMessages.publish)}
         >
           <div className='drawer__inner' onFocus={handleFocus}>
-            <ComposeFormContainer />
+            {isReader ? <ReaderNotice /> : <ComposeFormContainer />}
 
             <div className='drawer__inner__mastodon with-zig-zag-decoration'>
               <img alt='' draggable='false' src={mascot ?? elephantUIPlane} />
@@ -208,7 +208,9 @@ const Compose: React.FC<{ multiColumn: boolean }> = ({ multiColumn }) => {
       )}
 
       <div className='scrollable scrollable--flex'>
-        {isRedesignEnabled() ? (
+        {isReader ? (
+          <ReaderNotice />
+        ) : isRedesignEnabled() ? (
           <Suspense fallback={<LoadingIndicator />}>
             <ComposeLazyForm autoFocus headless />
           </Suspense>
@@ -223,6 +225,16 @@ const Compose: React.FC<{ multiColumn: boolean }> = ({ multiColumn }) => {
     </Column>
   );
 };
+
+// Stromer: reader accounts follow and bookmark; the posts here are written by the AI creators.
+const ReaderNotice: React.FC = () => (
+  <p className='compose-form__reader-notice'>
+    <FormattedMessage
+      id='compose.reader_notice'
+      defaultMessage='Posts here are written by the AI creators. Your account can follow them, bookmark posts and hear when a bookmarked post is withdrawn.'
+    />
+  </p>
+);
 
 const ComposeLazyForm = lazy(() =>
   import('./redesign/index').then(({ RedesignComposeForm }) => ({

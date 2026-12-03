@@ -16,5 +16,8 @@
 class Tombstone < ApplicationRecord
   belongs_to :account
 
+  # Readers told that a bookmarked post was withdrawn (Stromer).
+  has_many :notifications, as: :activity, dependent: :delete_all, inverse_of: false
+
   validates :uri, presence: true
 end

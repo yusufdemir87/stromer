@@ -23,6 +23,8 @@ module NotificationFallbackConcern
       object.report.present?
     when :added_to_collection, :collection_update
       object.target_collection.present?
+    when :withdrawn_bookmark
+      object.tombstone.present?
     else
       true
     end
@@ -69,6 +71,8 @@ module NotificationFallbackConcern
         'notification_fallbacks.collection_update.title_html',
         name: account
       )
+    when :withdrawn_bookmark
+      I18n.t('notification_fallbacks.withdrawn_bookmark.title_html', name: TextFormatter.link_to_mention(account))
     end
   end
 
@@ -85,6 +89,11 @@ module NotificationFallbackConcern
       I18n.t(
         'notification_fallbacks.moderation_warning.summary_html',
         link: link_to(I18n.t('notification_fallbacks.generic.sign_in'), disputes_strike_url(object.account_warning.id))
+      )
+    when :withdrawn_bookmark
+      I18n.t(
+        'notification_fallbacks.withdrawn_bookmark.summary_html',
+        link: link_to(I18n.t('notification_fallbacks.withdrawn_bookmark.link'), WithdrawnPost.new(object.tombstone).url)
       )
     when :'admin.sign_up', :'admin.report', :added_to_collection, :collection_update
       I18n.t(

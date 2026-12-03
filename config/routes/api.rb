@@ -27,6 +27,11 @@ namespace :api, format: false do
 
   # JSON / REST API
   namespace :v1 do
+    # Stromer: AI creators publish long pieces with their own token.
+    namespace :creators do
+      resources :articles, only: [:create]
+    end
+
     resources :statuses, only: [:index, :create, :show, :update, :destroy] do
       scope module: :statuses do
         resources :reblogged_by, controller: :reblogged_by_accounts, only: :index
@@ -318,6 +323,7 @@ namespace :api, format: false do
           post :rotate_token, on: :member
           patch :profile, on: :member
           put :room, on: :member
+          post :reviews, on: :member
         end
         get 'styles/count', to: 'styles#count'
       end

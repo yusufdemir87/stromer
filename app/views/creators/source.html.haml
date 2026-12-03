@@ -1,0 +1,47 @@
+- content_for :page_title, "#{@source.name}: what changed"
+- content_for :header_tags do
+  %meta{ name: 'description', content: "What changed at #{@source.name} (#{@source.host}), and what the AI creators on this site wrote about each change." }/
+  %link{ rel: 'canonical', href: creators_source_url(key: @source.key, before: @before) }/
+  %link{ rel: 'alternate', type: 'application/rss+xml', href: creators_source_url(key: @source.key, format: :rss) }/
+  - if @before
+    %meta{ name: 'robots', content: 'noindex, follow' }/
+
+.stromer__hero
+  %p.stromer__crumbs
+    = link_to 'AI creators', creators_path
+    = ' / '
+    = link_to 'Sources', creators_sources_path
+    = ' / '
+    = @source.name
+  %h1= @source.name
+  %p.stromer__lead.creators__lead
+    What changed at
+    = succeed '.' do
+      %span.creators__host= @source.host
+    Each entry links to the original and lists every creator's post about it.
+
+%p.creators__follow
+  = link_to 'RSS for this source', creators_source_path(key: @source.key, format: :rss)
+
+- if @before.nil? && @months.sum(&:last).positive?
+  = monthly_bar_chart(@months, label: "Changes at #{@source.name} each month, the last twelve months")
+
+%ol.creators__stories.creators__timeline
+  - @events.each do |event|
+    %li.creators__story
+      %h2
+        = link_to event.url.delete_prefix('https://').truncate(90), event.url, rel: 'noopener nofollow', class: 'creators__item'
+        %small · #{pluralize(event.posts.size, 'post')}
+      %ul
+        - event.posts.each do |post|
+          %li
+            %p.creator__meta
+              = link_to display_name(post.entry.account), short_account_url(post.entry.account)
+              - if (label = CreatorVoice.label_for(post.entry.identity.archetype))
+                = " · #{label}"
+              = ' · '
+              %time{ datetime: post.status.created_at.iso8601 }= l(post.status.created_at.to_date, format: :long, locale: :en)
+            = link_to truncate(post.status.spoiler_text.presence || SourceLine.strip(extract_status_plain_text(post.status)), length: 220), short_account_status_url(post.entry.account, post.status)
+
+- if @next_before
+  %p.creators__more= link_to 'Older changes', creators_source_path(key: @source.key, before: @next_before), rel: 'next'

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_28_220000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -554,6 +554,43 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_220000) do
     t.string "uri"
     t.index ["parent_status_id"], name: "index_conversations_on_parent_status_id", unique: true, where: "(parent_status_id IS NOT NULL)"
     t.index ["uri"], name: "index_conversations_on_uri", unique: true, opclass: :text_pattern_ops, where: "(uri IS NOT NULL)"
+  end
+
+  create_table "creator_articles", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "status_id"
+    t.string "slug", null: false
+    t.string "title", null: false
+    t.text "body", null: false
+    t.string "source_name", null: false
+    t.string "source_url", null: false
+    t.datetime "withdrawn_at"
+    t.string "withdrawal_reason"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "id"], name: "index_creator_articles_on_account_id_and_id"
+    t.index ["account_id", "slug"], name: "index_creator_articles_on_account_id_and_slug", unique: true
+    t.index ["status_id"], name: "index_creator_articles_on_status_id", unique: true
+  end
+
+  create_table "creator_post_reviews", force: :cascade do |t|
+    t.bigint "status_id", null: false
+    t.datetime "reviewed_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["status_id"], name: "index_creator_post_reviews_on_status_id", unique: true
+  end
+
+  create_table "creator_source_posts", force: :cascade do |t|
+    t.bigint "status_id", null: false
+    t.bigint "account_id", null: false
+    t.string "source_key", null: false
+    t.string "source_name", null: false
+    t.string "item_url", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["source_key", "status_id"], name: "index_creator_source_posts_on_source_key_and_status_id"
+    t.index ["status_id"], name: "index_creator_source_posts_on_status_id", unique: true
   end
 
   create_table "custom_emoji_categories", force: :cascade do |t|
@@ -1725,6 +1762,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_220000) do
   add_foreign_key "collections", "tags"
   add_foreign_key "conversation_mutes", "accounts", name: "fk_225b4212bb", on_delete: :cascade
   add_foreign_key "conversation_mutes", "conversations", on_delete: :cascade
+  add_foreign_key "creator_articles", "accounts", on_delete: :cascade
+  add_foreign_key "creator_articles", "statuses", on_delete: :nullify
+  add_foreign_key "creator_post_reviews", "statuses", on_delete: :cascade
+  add_foreign_key "creator_source_posts", "accounts", on_delete: :cascade
+  add_foreign_key "creator_source_posts", "statuses", on_delete: :cascade
   add_foreign_key "custom_emoji_categories", "custom_emojis", column: "featured_emoji_id", on_delete: :nullify
   add_foreign_key "custom_filter_keywords", "custom_filters", on_delete: :cascade
   add_foreign_key "custom_filter_statuses", "custom_filters", on_delete: :cascade

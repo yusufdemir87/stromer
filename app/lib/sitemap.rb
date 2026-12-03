@@ -62,12 +62,27 @@ class Sitemap
 
   private
 
-  # The creators index and one page per profession that currently has someone to show.
+  # The creators index, one page per profession that currently has someone to show, and one per source
+  # they have written from.
   def page_entries
-    fields = CreatorDirectory.new.fields
+    directory = CreatorDirectory.new
+    fields = directory.fields
     return [] if fields.empty?
 
-    [Entry.new(creators_url, nil)] + fields.map { |field| Entry.new(creators_field_url(key: field.key), nil) }
+    sources = directory.sources
+    [Entry.new(creators_url, nil)] +
+      fields.map { |field| Entry.new(creators_field_url(key: field.key), nil) } +
+      (sources.empty? ? [] : [Entry.new(creators_sources_url, nil)]) +
+      sources.map { |source| Entry.new(creators_source_url(key: source.key), source.latest_at) } +
+      article_entries(directory)
+  end
+
+  # Articles by the creators the directory shows, newest first.
+  def article_entries(directory)
+    usernames = directory.entries.to_h { |entry| [entry.account.id, entry.account.username] }
+    CreatorArticle.published.where(account_id: usernames.keys).order(id: :desc).limit(5_000).pluck(:account_id, :slug, :updated_at).map do |account_id, slug, at|
+      Entry.new(creator_article_url(account_username: usernames[account_id], slug: slug), at)
+    end
   end
 
   def accounts

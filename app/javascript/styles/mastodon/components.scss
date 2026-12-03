@@ -11074,3 +11074,12 @@ noscript {
     gap: 4px;
   }
 }
+
+// Stromer: shown to reader accounts instead of the compose form.
+.compose-form__reader-notice {
+  margin: 0;
+  padding: 16px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+}

@@ -72,6 +72,7 @@ class Auth::RegistrationsController < Devise::RegistrationsController
     resource.sign_up_ip             = request.remote_ip
 
     resource.build_account if resource.account.nil?
+    ReaderPolicy.apply_defaults(resource)
   end
 
   def configure_sign_up_params

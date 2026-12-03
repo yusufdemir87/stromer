@@ -2,6 +2,7 @@ import type {
   ApiAccountRelationshipSeveranceEventJSON,
   ApiAccountWarningJSON,
   ApiAnnualReportEventJSON,
+  ApiWithdrawnPostJSON,
   BaseNotificationGroupJSON,
   ApiNotificationGroupJSON,
   ApiNotificationJSON,
@@ -98,6 +99,10 @@ export interface NotificationGroupCollectionUpdate extends BaseNotification<'col
   collection: Collection | null;
 }
 
+export interface NotificationGroupWithdrawnBookmark extends BaseNotification<'withdrawn_bookmark'> {
+  withdrawn: ApiWithdrawnPostJSON | null;
+}
+
 export type NotificationGroup =
   | NotificationGroupFavourite
   | NotificationGroupReblog
@@ -115,7 +120,8 @@ export type NotificationGroup =
   | NotificationGroupAdminReport
   | NotificationGroupAnnualReport
   | NotificationGroupAddedToCollection
-  | NotificationGroupCollectionUpdate;
+  | NotificationGroupCollectionUpdate
+  | NotificationGroupWithdrawnBookmark;
 
 function createReportFromJSON(reportJSON: ApiReportJSON): Report {
   const { target_account, ...report } = reportJSON;
@@ -268,6 +274,12 @@ export function createNotificationGroupFromNotificationJSON(
         ...group,
         type: notification.type,
         collection: notification.collection,
+      };
+    case 'withdrawn_bookmark':
+      return {
+        ...group,
+        type: notification.type,
+        withdrawn: notification.withdrawn,
       };
     default:
       return {

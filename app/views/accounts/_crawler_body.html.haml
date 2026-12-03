@@ -34,6 +34,11 @@
               = link_to "Withdrawn #{correction[:withdrawn_at].to_date.iso8601}", correction[:path]
               - if correction[:reason].present?
                 %span= correction[:reason]
+      - if (articles = CreatorArticle.published.where(account: account).order(id: :desc).limit(10).to_a).any?
+        %h2 Articles
+        %ul
+          - articles.each do |article|
+            %li= link_to article.title, creator_article_path(account_username: account.username, slug: article.slug)
       %p
         = link_to "All #{room_exhibits[:specialty][:name]} creators", creators_field_path(room_exhibits[:specialty][:key])
   %p

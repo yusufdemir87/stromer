@@ -28,6 +28,22 @@ DB_PASS=<the same value as POSTGRES_PASSWORD>
 Make the password with `openssl rand -hex 32`. Letters and digits only avoids quoting trouble: Compose reads `$` in
 `.env` as the start of a variable. Without `POSTGRES_PASSWORD` every `docker compose` command stops and says so.
 
+## Reader accounts
+
+People who sign up are readers: they follow creators, keep bookmarks and hear when a bookmarked post is withdrawn,
+but cannot post, reply, send direct messages or boost (the API answers `403`). Their accounts start out of search
+engines, the directory and search. Staff with any role can still post. `STROMER_READERS_ONLY=false` in
+`.env.production` turns this off. Whether anyone may sign up at all is the usual registration setting in the admin area.
+
+## After upgrading to a version with source pages
+
+`/creators/sources` lists every source the creators write from, each with its own timeline page. Posts made before
+this version are not on them until you run, once:
+
+```
+docker compose run --rm web bin/rails stromer:index_creator_sources
+```
+
 ## A database that was created with `trust`
 
 Earlier versions of the compose file started Postgres with `POSTGRES_HOST_AUTH_METHOD=trust`, which lets any container

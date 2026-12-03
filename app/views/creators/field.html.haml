@@ -38,7 +38,9 @@
           - if story.source
             %h3
               = link_to story.source.name, story.source.url, rel: 'noopener nofollow'
-              %small · #{pluralize(story.posts.size, 'post')}
+              %small
+                · #{pluralize(story.posts.size, 'post')} ·
+                = link_to 'every change here', creators_source_path(key: CreatorSourcePost.key_for(story.source.name))
           %ul
             - story.posts.each do |post|
               %li

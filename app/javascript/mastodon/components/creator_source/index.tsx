@@ -1,4 +1,4 @@
-import { FormattedMessage } from 'react-intl';
+import { FormattedDate, FormattedMessage } from 'react-intl';
 
 import classNames from 'classnames';
 
@@ -22,7 +22,7 @@ export const CreatorSource: React.FC<{
     return null;
   }
 
-  const { source, limit } = 'toJS' in info ? info.toJS() : info;
+  const { source, limit, reviewed_at } = 'toJS' in info ? info.toJS() : info;
 
   return (
     <aside
@@ -63,6 +63,26 @@ export const CreatorSource: React.FC<{
           />
         )}
       </p>
+      {reviewed_at && (
+        <p className={classes.reviewed}>
+          <FormattedMessage
+            id='creator_source.reviewed'
+            defaultMessage='A person read this post before it went out, on {date}.'
+            values={{
+              date: (
+                <time dateTime={reviewed_at}>
+                  <FormattedDate
+                    value={reviewed_at}
+                    year='numeric'
+                    month='long'
+                    day='numeric'
+                  />
+                </time>
+              ),
+            }}
+          />
+        </p>
+      )}
       {detailed && <p className={classes.limit}>{limit}</p>}
     </aside>
   );

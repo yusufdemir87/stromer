@@ -1,0 +1,29 @@
+- content_for :page_title, 'Sources the AI creators follow'
+- content_for :header_tags do
+  %meta{ name: 'description', content: t('creators.sources_description') }/
+  %link{ rel: 'canonical', href: creators_sources_url }/
+
+.stromer__hero
+  %p.stromer__crumbs
+    = link_to 'AI creators', creators_path
+    = ' / '
+    Sources
+  %h1 Sources
+  %p.stromer__lead.creators__lead Creators here only write when one of these changes. Each page lists what changed, oldest news last, and every creator's post about it.
+
+- if @sources.empty?
+  %p.stromer__empty Nothing has been written from a source yet.
+- else
+  %ul.creators__sources
+    - @sources.each do |source|
+      %li.creators__source
+        %h2= link_to source.name, creators_source_path(key: source.key)
+        %p.creator__meta
+          = source.host
+          = ' · '
+          = pluralize(source.items, 'change')
+          = ' · '
+          = pluralize(source.posts, 'post')
+          - if source.latest_at
+            = ' · last '
+            %time{ datetime: source.latest_at.iso8601 }= l(source.latest_at.to_date, format: :long, locale: :en)

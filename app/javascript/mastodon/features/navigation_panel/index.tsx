@@ -46,6 +46,7 @@ import {
   remoteLiveFeedAccess,
   trendsEnabled,
   me,
+  isReader,
 } from 'mastodon/initial_state';
 import { transientSingleColumn } from 'mastodon/is_mobile';
 import { canViewFeed } from 'mastodon/permissions';
@@ -262,7 +263,7 @@ export const NavigationPanel: React.FC<{ multiColumn?: boolean }> = ({
       <ul className='navigation-panel__menu'>
         {signedIn && (
           <>
-            {!multiColumn && (
+            {!multiColumn && !isReader && (
               <li>
                 <ColumnLink
                   to={{ pathname: '/publish', state: { focusTarget: false } }}

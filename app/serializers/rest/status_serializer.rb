@@ -50,6 +50,7 @@ class REST::StatusSerializer < ActiveModel::Serializer
     {
       source: line && { name: line.name, url: line.url, host: Addressable::URI.parse(line.url).host },
       limit: CreatorVoice.limit_for(creator_summary[:archetype]),
+      reviewed_at: object.creator_post_review&.reviewed_at&.iso8601,
     }
   end
 

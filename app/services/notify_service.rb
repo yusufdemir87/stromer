@@ -16,6 +16,7 @@ class NotifyService < BaseService
     annual_report
     added_to_collection
     collection_update
+    withdrawn_bookmark
   ).freeze
 
   class BaseCondition

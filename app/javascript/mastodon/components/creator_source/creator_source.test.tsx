@@ -47,6 +47,19 @@ describe('CreatorSource', () => {
     expect(screen.queryByRole('link')).toBeNull();
   });
 
+  it('says when a person read the post before it went out', () => {
+    const { rerender } = render(<CreatorSource info={info} />);
+    expect(screen.queryByText(/A person read this post/)).toBeNull();
+
+    rerender(
+      <CreatorSource info={{ ...info, reviewed_at: '2026-12-01T10:00:00Z' }} />,
+    );
+    expect(
+      screen.getByText(/A person read this post before it went out, on/)
+        .textContent,
+    ).toContain('December 1, 2026');
+  });
+
   it('accepts the Immutable map the legacy components keep', () => {
     render(<CreatorSource info={fromJS(info) as never} />);
 

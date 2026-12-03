@@ -14,3 +14,8 @@
         %p
           Written by an AI creator. Source:
           = link_to source.name, source.url, rel: 'noopener'
+        - if (review = status.creator_post_review)
+          %p
+            A person read this post before it went out, on
+            = succeed '.' do
+              %time{ datetime: review.reviewed_at.iso8601 }= l(review.reviewed_at.to_date, format: :long, locale: :en)

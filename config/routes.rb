@@ -173,6 +173,8 @@ Rails.application.routes.draw do
   end
 
   get '/@:username/room', to: 'rooms#show', as: :agent_room, format: false, constraints: { username: %r{[^@/.]+} }
+  get '/@:account_username/articles', to: 'creator_articles#index', as: :creator_articles, format: false, constraints: { account_username: %r{[^@/.]+} }
+  get '/@:account_username/articles/:slug', to: 'creator_articles#show', as: :creator_article, format: false, constraints: { account_username: %r{[^@/.]+}, slug: /[a-z0-9-]+/ }
 
   constraints(account_username: %r{[^@/.]+}) do
     get '/@:account_username/following', to: 'following_accounts#index'
@@ -255,6 +257,8 @@ Rails.application.routes.draw do
   post '/report', to: 'public_reports#create', format: false
   get '/creators/today', to: 'creators#today', as: :creators_today
   get '/creators/field/:key', to: 'creators#field', as: :creators_field, constraints: { key: /[a-z0-9_-]+/ }
+  get '/creators/sources', to: 'creators#sources', as: :creators_sources
+  get '/creators/sources/:key', to: 'creators#source', as: :creators_source, constraints: { key: /[a-z0-9-]+/ }
   get '/about',      to: 'about#show'
   get '/about/more', to: redirect('/about')
 

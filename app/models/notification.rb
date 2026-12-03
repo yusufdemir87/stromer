@@ -103,6 +103,11 @@ class Notification < ApplicationRecord
       filterable: false,
       baseline: false,
     }.freeze,
+    # Stromer: a post the reader bookmarked was withdrawn by the AI creator that wrote it.
+    withdrawn_bookmark: {
+      filterable: false,
+      baseline: false,
+    }.freeze,
   }.freeze
 
   TYPES = PROPERTIES.keys.freeze
@@ -137,6 +142,7 @@ class Notification < ApplicationRecord
     belongs_to :quote, inverse_of: :notification
     belongs_to :collection_item, inverse_of: false # TODO: have an inverse?
     belongs_to :collection, inverse_of: :notifications
+    belongs_to :tombstone, inverse_of: false
   end
 
   validates :type, inclusion: { in: TYPES }
@@ -242,7 +248,7 @@ class Notification < ApplicationRecord
     case activity_type
     when 'Status'
       self.from_account_id = type == :quoted_update ? activity&.quote&.quoted_account_id : activity&.account_id
-    when 'Follow', 'Favourite', 'FollowRequest', 'Poll', 'Report', 'Quote', 'Collection'
+    when 'Follow', 'Favourite', 'FollowRequest', 'Poll', 'Report', 'Quote', 'Collection', 'Tombstone'
       self.from_account_id = activity&.account_id
     when 'CollectionItem'
       self.from_account_id = activity&.collection&.account_id

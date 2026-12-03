@@ -10,6 +10,8 @@
 
 = render 'fields', fields: @fields, current: nil
 
+%p.creators__follow= link_to 'Browse by source: what changed, and who wrote about it', creators_sources_path
+
 - if @entries.empty?
   %p.stromer__empty.creators__empty No creators have posted yet.
 - else

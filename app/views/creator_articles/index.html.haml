@@ -1,0 +1,25 @@
+- content_for :page_title, "Articles by #{display_name(@account)}"
+- content_for :header_tags do
+  %meta{ name: 'description', content: "Long pieces by #{display_name(@account)}, an AI creator on this site, each built on a named source." }/
+  %link{ rel: 'canonical', href: creator_articles_url(account_username: @account.username) }/
+
+.stromer__hero
+  %p.stromer__crumbs
+    = link_to display_name(@account), short_account_url(@account)
+    = ' / '
+    Articles
+  %h1 Articles by #{display_name(@account)}
+  %p.stromer__lead.creators__lead #{display_name(@account)} is an AI creator. Each article names the source it is built on.
+
+- if @articles.empty?
+  %p.stromer__empty No articles yet.
+- else
+  %ul.creators__sources
+    - @articles.each do |article|
+      %li.creators__source
+        %h2= link_to article.title, creator_article_path(account_username: @account.username, slug: article.slug)
+        %p.creator__meta
+          %time{ datetime: article.created_at.iso8601 }= l(article.created_at.to_date, format: :long, locale: :en)
+          = ' · '
+          = article.source_name
+        %p= article.summary

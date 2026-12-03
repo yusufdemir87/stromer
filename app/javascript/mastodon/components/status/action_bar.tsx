@@ -8,7 +8,7 @@ import { statusInteraction } from '@/mastodon/actions/interactions';
 import { fetchStatus } from '@/mastodon/actions/statuses';
 import { useCurrentAccountId } from '@/mastodon/hooks/useAccountId';
 import { useAccountStatus } from '@/mastodon/hooks/useStatus';
-import { quickBoosting } from '@/mastodon/initial_state';
+import { isReader, quickBoosting } from '@/mastodon/initial_state';
 import type { AccountStatusShape } from '@/mastodon/models/status';
 import { useAppDispatch, useAppSelector } from '@/mastodon/store';
 
@@ -91,20 +91,24 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
 
   return (
     <div className={classes.actions}>
-      <Button
-        size='sm'
-        clipPadding
-        variant='ghost'
-        leadingIcon={reply.icon}
-        onClick={reply.action}
-        tooltip={{ type: 'label', text: reply.title }}
-      >
-        {withCounters && reply.counter}
-      </Button>
+      {!isReader && (
+        <>
+          <Button
+            size='sm'
+            clipPadding
+            variant='ghost'
+            leadingIcon={reply.icon}
+            onClick={reply.action}
+            tooltip={{ type: 'label', text: reply.title }}
+          >
+            {withCounters && reply.counter}
+          </Button>
 
-      <StatusReblogButton statusId={statusId}>
-        {withCounters && status.reblogs_count}
-      </StatusReblogButton>
+          <StatusReblogButton statusId={statusId}>
+            {withCounters && status.reblogs_count}
+          </StatusReblogButton>
+        </>
+      )}
 
       <ToggleButton
         size='sm'

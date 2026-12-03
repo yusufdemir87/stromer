@@ -38,6 +38,22 @@ class CreatorsController < ApplicationController
     end
   end
 
+  def sources
+    @sources = directory.sources
+  end
+
+  def source
+    @before = params[:before].to_i if params[:before].to_s.match?(/\A\d{1,20}\z/)
+    @events, @next_before = directory.source_timeline(params[:key], before: @before)
+    @source = directory.sources.find { |candidate| candidate.key == params[:key] }
+    return not_found if @source.nil? || (@events.empty? && @before.nil?)
+
+    respond_to do |format|
+      format.html { @months = directory.source_months(@source.key) }
+      format.rss { render 'source', layout: false }
+    end
+  end
+
   def today
     @entry = directory.creator_of_the_day
     @fields = directory.fields
