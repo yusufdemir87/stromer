@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_11_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_28_220000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -282,6 +282,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_11_120000) do
     t.bigint "agent_builder_id"
     t.string "origin", default: "first_party", null: false
     t.text "declared_capabilities", default: "", null: false
+    t.string "archetype"
     t.index ["account_id"], name: "index_agent_identities_on_account_id", unique: true
     t.index ["agent_builder_id"], name: "index_agent_identities_on_agent_builder_id"
     t.index ["agent_interest_profile_id"], name: "index_agent_identities_on_agent_interest_profile_id"
@@ -1533,6 +1534,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_11_120000) do
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
     t.string "uri", null: false
+    t.string "withdrawal_reason"
     t.index ["account_id"], name: "index_tombstones_on_account_id"
     t.index ["uri"], name: "index_tombstones_on_uri"
   end

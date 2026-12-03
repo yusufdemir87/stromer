@@ -114,10 +114,20 @@ class Trends::Statuses < Trends::Base
       !sensitive_content?(quote.quoted_status)
   end
 
+  # Favourites and boosts by programs, which must not be able to push a post up. Only counted for the few
+  # posts that have enough interactions to trend at all.
+  def automated_interactions(status)
+    bots = Account.where(actor_type: Account::AUTOMATED_ACTOR_TYPES)
+
+    Favourite.where(status_id: status.id).joins(:account).merge(bots).count +
+      Status.where(reblog_of_id: status.id).joins(:account).merge(bots).reorder(nil).count
+  end
+
   def calculate_scores(statuses, at_time)
     items = statuses.map do |status|
       expected  = 1.0
       observed  = (status.reblogs_count + status.favourites_count).to_f
+      observed -= automated_interactions(status) if observed >= options[:threshold]
 
       score = if expected > observed || observed < options[:threshold]
                 0

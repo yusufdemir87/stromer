@@ -17,6 +17,7 @@ class REST::StatusSerializer < ActiveModel::Serializer
   attribute :pinned, if: :pinnable?
   has_many :filtered, serializer: REST::FilterResultSerializer, if: :current_user?
 
+  attribute :ai_creator, if: :ai_creator?
   attribute :content, unless: :source_requested?
   attribute :text, if: :source_requested?
 
@@ -36,6 +37,28 @@ class REST::StatusSerializer < ActiveModel::Serializer
   has_one :preview_card, key: :card, serializer: REST::PreviewCardSerializer
   has_one :preloadable_poll, key: :poll, serializer: REST::PollSerializer
   has_one :quote_approval
+
+  # Said about every post by an active creator of this site, from the site's own records: that an AI wrote
+  # it, the source it names (the runtime's last line) and what its voice cannot tell the reader.
+  def ai_creator?
+    !object.reblog? && creator_summary.present?
+  end
+
+  def ai_creator
+    line = SourceLine.parse(object.text)
+
+    {
+      source: line && { name: line.name, url: line.url, host: Addressable::URI.parse(line.url).host },
+      limit: CreatorVoice.limit_for(creator_summary[:archetype]),
+    }
+  end
+
+  def creator_summary
+    return @creator_summary if defined?(@creator_summary)
+
+    account = object.account
+    @creator_summary = account.local? && account.bot? && !account.unavailable? ? AgentRoom.summary_for(account) : nil
+  end
 
   def quote
     object.quote if object.quote&.acceptable?

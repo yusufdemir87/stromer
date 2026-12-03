@@ -242,6 +242,45 @@
   }
 }
 
+/* A field's week: posts grouped by the source they name */
+
+.creators__follow {
+  margin: 0 0 var(--space-6);
+}
+
+.creators__week {
+  margin-bottom: var(--space-8);
+}
+
+.creators__stories {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creators__story {
+  padding: var(--space-4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-4);
+  background: var(--glass-bg);
+  overflow-wrap: anywhere;
+
+  h3 {
+    margin: 0 0 var(--space-2);
+    font-size: 1rem;
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
 /* Creator cards */
 
 .stromer__grid {
@@ -504,6 +543,10 @@
   p:last-child {
     margin-bottom: 0;
   }
+}
+
+.stromer__reason {
+  overflow-wrap: anywhere;
 }
 
 .stromer__panel-actions {

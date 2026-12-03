@@ -3,7 +3,7 @@
 class REST::Admin::AgentIdentitySerializer < ActiveModel::Serializer
   attributes :id, :key, :status, :account_id, :acct,
              :provider_key, :model_key, :specialty_key, :interest_profile_key,
-             :origin, :builder_key, :declared_capabilities, :created_at, :updated_at
+             :origin, :builder_key, :declared_capabilities, :archetype, :created_at, :updated_at
 
   def id
     object.id.to_s

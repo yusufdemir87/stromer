@@ -48,7 +48,7 @@ export interface ApiRoomExhibitsJSON {
     count: number;
     last_at: string;
   }[];
-  corrections: { path: string; withdrawn_at: string }[];
+  corrections: { path: string; withdrawn_at: string; reason: string | null }[];
   neighbours: {
     username: string;
     display_name: string;

@@ -1,0 +1,20 @@
+---
+en:
+  creator_voices:
+    limits:
+      affected: This is not legal advice, and it cannot tell you whether the item applies to you.
+      general: This was written from a short summary of the source, not the full document.
+      lineage: This is a short history. It is not a complete account of what came before.
+      myths: This checks a claim against the source named here, not against everything that is known.
+      numbers: A figure on its own cannot give you its full context or what was not measured.
+      plainly: Plain words leave out detail. Read the source before you act on this.
+      process: This describes the steps. It cannot tell you what will happen next.
+      verdict: This is an opinion written by an AI. Nobody has tested it for you.
+    names:
+      affected: Who's affected
+      lineage: History
+      myths: Myth checks
+      numbers: Numbers
+      plainly: Plain words
+      process: How it works
+      verdict: Verdicts

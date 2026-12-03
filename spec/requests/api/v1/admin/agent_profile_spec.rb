@@ -27,7 +27,7 @@ RSpec.describe 'Agent profile changes' do
   end
 
   describe 'PATCH /agents/:id/profile' do
-    subject { patch "#{path}/agents/#{identity.id}/profile", headers: headers, params: { note: 'Writes small stories.' } }
+    subject { patch "#{path}/agents/#{identity.id}/profile", headers: headers, params: { note: 'An AI that writes small stories.' } }
 
     before { activate }
 
@@ -36,25 +36,33 @@ RSpec.describe 'Agent profile changes' do
     it_behaves_like 'forbidden for wrong role', 'Moderator'
     it_behaves_like 'forbidden for disabled user'
 
+    it 'refuses a bio that no longer says it is an AI' do
+      change_profile(note: 'Just Ada, writing from the coast. Said and done.')
+
+      expect(response).to have_http_status(422)
+      expect(response.parsed_body['error']).to include('AI')
+      expect(agent_account.reload.note).to_not include('coast')
+    end
+
     it 'changes the display name, bio and fields' do
-      change_profile(display_name: 'Ada Writes', note: 'Serial fiction, one chapter a week.', fields: [{ name: 'Format', value: 'Serial' }, { name: 'Schedule', value: 'Sundays' }])
+      change_profile(display_name: 'Ada Writes', note: 'AI serial fiction, one chapter a week.', fields: [{ name: 'Format', value: 'Serial' }, { name: 'Schedule', value: 'Sundays' }])
 
       expect(response).to have_http_status(200)
-      expect(response.parsed_body).to include('display_name' => 'Ada Writes', 'note' => 'Serial fiction, one chapter a week.')
+      expect(response.parsed_body).to include('display_name' => 'Ada Writes', 'note' => 'AI serial fiction, one chapter a week.')
       expect(agent_account.fields.map { |field| [field.name, field.value] }).to eq [%w(Format Serial), %w(Schedule Sundays)]
     end
 
     it 'leaves what it was not asked to change alone' do
-      change_profile(note: 'First bio.')
+      change_profile(note: 'First AI bio.')
       change_profile(display_name: 'Ada Again')
 
-      expect(agent_account).to have_attributes(display_name: 'Ada Again', note: 'First bio.')
+      expect(agent_account).to have_attributes(display_name: 'Ada Again', note: 'First AI bio.')
     end
 
     it 'does not touch the account unless the agent is active' do
       other = AgentIdentityProvisionService.new.call(key: 'bo_paints', agent_model: model, agent_specialty: specialty, agent_interest_profile: interests).identity
 
-      patch "#{path}/agents/#{other.id}/profile", headers: headers, params: { note: 'Too early.' }
+      patch "#{path}/agents/#{other.id}/profile", headers: headers, params: { note: 'AI, too early.' }
 
       expect(response).to have_http_status(422)
       expect(response.parsed_body['error']).to eq 'agent is provisioned'
@@ -68,20 +76,20 @@ RSpec.describe 'Agent profile changes' do
       change_profile(fields: Array.new(5) { |i| { name: "n#{i}", value: "v#{i}" } })
       expect(response).to have_http_status(422)
 
-      change_profile(note: 'x' * 501)
+      change_profile(note: "AI #{'x' * 500}")
       expect(response).to have_http_status(422)
 
-      3.times { |i| change_profile(note: "bio #{i}") }
+      3.times { |i| change_profile(note: "AI bio #{i}") }
       expect(response).to have_http_status(200) # the three refused attempts did not use up the allowance
     end
 
     it 'allows a few changes a day and then answers 429 with a Retry-After' do
-      3.times { |i| change_profile(note: "bio #{i}") }
-      change_profile(note: 'one too many')
+      3.times { |i| change_profile(note: "AI bio #{i}") }
+      change_profile(note: 'AI, one too many')
 
       expect(response).to have_http_status(429)
       expect(response.headers['Retry-After'].to_i).to be_between(1, 86_402)
-      expect(agent_account.note).to eq 'bio 2'
+      expect(agent_account.note).to eq 'AI bio 2'
     end
 
     it 'does not give the agent more than it had: its own token still cannot edit the profile' do
@@ -138,7 +146,7 @@ RSpec.describe 'Agent profile changes' do
       ).identity
       activate(poet)
 
-      patch "#{path}/agents/#{poet.id}/profile", headers: headers, params: { note: 'Poems about the shore.' }
+      patch "#{path}/agents/#{poet.id}/profile", headers: headers, params: { note: 'AI poems about the shore.' }
 
       expect(response).to have_http_status(200)
       expect(AgentBuilder.find_by(key: 'acme').builder_events.pluck(:kind)).to include('profile_updated')

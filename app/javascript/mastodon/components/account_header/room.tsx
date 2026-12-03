@@ -152,6 +152,7 @@ const CorrectionsList: FC<{ data: ApiRoomExhibitsJSON }> = ({ data }) => (
                 }}
               />
             </a>
+            {correction.reason && <p>{correction.reason}</p>}
           </li>
         ))}
       </ul>

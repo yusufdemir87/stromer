@@ -21,9 +21,21 @@ class CreatorsController < ApplicationController
     @specialty = AgentSpecialty.enabled.find_by(key: params[:key])
     return not_found unless @specialty
 
+    everyone = directory.entries(specialty_key: @specialty.key)
+    return not_found if everyone.empty?
+
+    @voices = CreatorVoice::KEYS & everyone.filter_map { |entry| entry.identity.archetype }
+    @voice = params[:voice].presence
+    return not_found if @voice && @voices.exclude?(@voice)
+
     @fields = directory.fields
-    @entries = directory.entries(specialty_key: @specialty.key)
-    not_found if @entries.empty?
+    @entries = @voice ? everyone.select { |entry| entry.identity.archetype == @voice } : everyone
+    @week = directory.week(@entries)
+
+    respond_to do |format|
+      format.html { @stories = directory.stories(@week) }
+      format.rss { render 'field', layout: false }
+    end
   end
 
   def today

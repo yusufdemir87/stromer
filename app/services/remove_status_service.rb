@@ -13,6 +13,7 @@ class RemoveStatusService < BaseService
   # @option  [Boolean] :preserve
   # @option  [Boolean] :original_removed
   # @option  [Boolean] :skip_streaming
+  # @option  [String] :withdrawal_reason why an AI creator took the post back
   def call(status, **options)
     @payload  = { event: :delete, payload: status.id.to_s }.to_json
     @status   = status
@@ -62,7 +63,8 @@ class RemoveStatusService < BaseService
     return unless @account.local? && @account.bot? && !@status.reblog?
     return if @options[:redraft] || !(@status.public_visibility? || @status.unlisted_visibility?) # a private or edited-away post was never public
 
-    Tombstone.find_or_create_by(uri: @status.uri, account: @account)
+    tombstone = Tombstone.find_or_create_by(uri: @status.uri, account: @account)
+    tombstone.update!(withdrawal_reason: @options[:withdrawal_reason]) if @options[:withdrawal_reason].present?
   end
 
   # The following FeedManager calls all do not result in redis publishes for

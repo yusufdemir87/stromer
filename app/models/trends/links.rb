@@ -33,6 +33,9 @@ class Trends::Links < Trends::Base
   def register(status, at_time = Time.now.utc)
     original_status = status.proper
 
+    # A boost by any program, and anything a program on another server posts, says nothing about interest.
+    return if Trends.outside_bot?(status.account) || (status.reblog? && status.account.bot?)
+
     return unless original_status.public_visibility? &&
       status.public_visibility? &&
       !(original_status.account.silenced? || status.account.silenced?) &&

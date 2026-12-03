@@ -11,6 +11,7 @@ import { FormattedMessage } from 'react-intl';
 import classNames from 'classnames';
 import { Link } from 'react-router-dom';
 
+import { CreatorSource } from '@/mastodon/components/creator_source';
 import StatusContent from '@/mastodon/components/status/legacy/content';
 import { ContentWarning } from '@/mastodon/components/status/legacy/content_warning';
 import { FilterWarning } from '@/mastodon/components/status/legacy/filter_warning';
@@ -504,6 +505,8 @@ export const DetailedStatus: React.FC<{
               onTranslate={handleTranslate}
               {...(statusContentProps as any)}
             />
+
+            <CreatorSource info={status.get('ai_creator')} detailed />
 
             {media}
             {hashtagBar}

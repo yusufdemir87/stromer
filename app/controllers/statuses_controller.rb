@@ -82,6 +82,7 @@ class StatusesController < ApplicationController
     return false if tombstones.none? || tombstones.exists?(by_moderator: true)
 
     @withdrawn_at = tombstones.minimum(:created_at)
+    @withdrawal_reason = tombstones.filter_map(&:withdrawal_reason).first
     render 'statuses/withdrawn', layout: 'creators', status: 410
     true
   end

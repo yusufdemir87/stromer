@@ -11,6 +11,7 @@ import PersonIcon from '@/material-icons/400-24px/person.svg?react';
 
 import {
   AdminBadge,
+  AICreatorBadge,
   AutomatedBadge,
   Badge,
   BlockedBadge,
@@ -68,7 +69,10 @@ export const AccountBadges: FC<{ accountId: string }> = ({ accountId }) => {
     }
   });
 
-  if (account.bot) {
+  // Only an active creator of this site has a room, so it says more than "automated".
+  if (account.room) {
+    badges.push(<AICreatorBadge key='ai-creator-badge' />);
+  } else if (account.bot) {
     badges.push(<AutomatedBadge key='bot-badge' />);
   }
   if (account.group) {

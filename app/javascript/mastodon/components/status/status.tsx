@@ -8,6 +8,7 @@ import type { ExpandedStatusShape } from '@/mastodon/models/status';
 import { selectStatusLoadingState } from '@/mastodon/selectors/statuses';
 import { createAppSelector, useAppSelector } from '@/mastodon/store';
 
+import { CreatorSource } from '../creator_source';
 import type {
   HotkeyHandlerFunction,
   HotkeyHandlerMap,
@@ -245,6 +246,11 @@ export const StatusRedesign: React.FC<StatusRedesignProps> = ({
 
             {children}
           </StatusContent>
+
+          <CreatorSource
+            info={status.ai_creator}
+            detailed={variant === 'page'}
+          />
 
           <StatusHashtagBar
             hashtags={hashtagsInBar}

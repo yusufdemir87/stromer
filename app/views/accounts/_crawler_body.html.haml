@@ -32,6 +32,8 @@
           - room_exhibits[:corrections].each do |correction|
             %li
               = link_to "Withdrawn #{correction[:withdrawn_at].to_date.iso8601}", correction[:path]
+              - if correction[:reason].present?
+                %span= correction[:reason]
       %p
         = link_to "All #{room_exhibits[:specialty][:name]} creators", creators_field_path(room_exhibits[:specialty][:key])
   %p

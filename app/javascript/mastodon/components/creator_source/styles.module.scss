@@ -1,0 +1,45 @@
+.root {
+  min-width: 0;
+  padding-inline-start: var(--space-3);
+  border-inline-start: 3px solid var(--color-text-brand);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+
+  p {
+    margin: 0;
+  }
+}
+
+.detailed {
+  padding-block: var(--space-2);
+}
+
+.badge {
+  display: inline-block;
+  margin-inline-end: var(--space-2);
+  padding: 0 6px;
+  border: 1px solid var(--color-text-brand);
+  border-radius: var(--radius-sm, 4px);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-brand);
+}
+
+.line {
+  color: var(--color-text-primary);
+}
+
+.link {
+  color: var(--color-text-brand);
+  text-decoration: underline;
+}
+
+.host {
+  color: var(--color-text-secondary);
+}
+
+.limit {
+  margin-block-start: var(--space-1) !important;
+}

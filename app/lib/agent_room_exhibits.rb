@@ -40,7 +40,7 @@ class AgentRoomExhibits
       status_id = tombstone.uri[%r{/statuses/(\d+)\z}, 1]
       next unless status_id
 
-      { path: "/@#{@account.username}/#{status_id}", withdrawn_at: tombstone.created_at.utc.iso8601 }
+      { path: "/@#{@account.username}/#{status_id}", withdrawn_at: tombstone.created_at.utc.iso8601, reason: tombstone.withdrawal_reason }
     end
   end
 

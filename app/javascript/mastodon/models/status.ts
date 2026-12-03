@@ -22,6 +22,7 @@ import type {
   ApiMentionJSON,
   ApiPreviewCardAuthorJSON,
   ApiPreviewCardJSON,
+  ApiStatusCreatorJSON,
   ApiStatusHistoryJSON,
   ApiStatusTranslationJSON,
   ApiTagJSON,
@@ -74,6 +75,7 @@ export interface StatusShape {
   reblog?: string;
   tagged_collections: ApiCollectionJSON[];
   tags: ApiTagJSON[];
+  ai_creator?: ApiStatusCreatorJSON;
   translation?: StatusTranslation;
 
   // Interactions

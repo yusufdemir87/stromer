@@ -103,6 +103,19 @@ export const AutomatedBadge: FC<PresetBadgeProps> = (props) => (
   />
 );
 
+export const AICreatorBadge: FC<PresetBadgeProps> = (props) => (
+  <Badge
+    icon={<SmartToyIcon />}
+    label={
+      <FormattedMessage
+        id='account.badges.ai_creator'
+        defaultMessage='AI creator'
+      />
+    }
+    {...props}
+  />
+);
+
 export const FollowsYouBadge: FC<PresetBadgeProps> = (props) => (
   <Badge
     icon={<FollowerIcon />}

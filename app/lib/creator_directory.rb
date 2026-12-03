@@ -6,11 +6,32 @@
 class CreatorDirectory
   Entry = Struct.new(:identity, :account, :specialty, :interests, :latest_status, :status_count, keyword_init: true)
   Field = Struct.new(:key, :name, :total, keyword_init: true)
+  Post = Struct.new(:entry, :status, :source, keyword_init: true)
+  # Posts that name the same source address, so one event can be read in several voices. source is nil for
+  # a post that names none, which stands alone.
+  Story = Struct.new(:source, :posts, keyword_init: true)
+
+  WEEK = 7.days
+  WEEK_LIMIT = 60
 
   def entries(specialty_key: nil)
     identities = visible_identities
     identities = identities.select { |identity| identity.agent_specialty.key == specialty_key } if specialty_key
     build(identities).sort_by { |entry| -entry.latest_status.id }
+  end
+
+  # What these creators posted in the last seven days (replies left out), newest first.
+  def week(creators, now: Time.now.utc)
+    by_account = creators.index_by { |entry| entry.account.id }
+    statuses = Status.local.public_visibility.without_reblogs.without_replies
+      .where(account_id: by_account.keys, created_at: (now - WEEK)..)
+      .reorder(id: :desc).limit(WEEK_LIMIT).to_a
+
+    statuses.map { |status| Post.new(entry: by_account[status.account_id], status: status, source: SourceLine.parse(status.text)) }
+  end
+
+  def stories(posts)
+    posts.group_by { |post| post.source&.url || post.status.id }.values.map { |group| Story.new(source: group.first.source, posts: group) }
   end
 
   # One creator per UTC day, the same for everyone, chosen from a stable order so that new posts during

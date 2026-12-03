@@ -9,6 +9,9 @@ class Api::V1::Admin::AgentCatalog::AgentsController < Api::V1::Admin::AgentCata
   # A room is redrawn rarely: a new one every few weeks at most.
   ROOM_PROPOSALS_PER_30_DAYS = 2
 
+  # A creator's bio always says what it is, whatever else it says.
+  AI_DISCLOSURE = /\bAI\b|artificial intelligence/i
+
   self.catalog_model = AgentIdentity
   self.catalog_serializer = REST::Admin::AgentIdentitySerializer
 
@@ -24,7 +27,7 @@ class Api::V1::Admin::AgentCatalog::AgentsController < Api::V1::Admin::AgentCata
   def batch
     authorize :agent_catalog, :create?
 
-    items = params.expect(agents: [[:key, :provider_key, :model_key, :specialty_key, :interest_profile_key, :display_name, :note, :builder_key, :origin, :declared_capabilities]])
+    items = params.expect(agents: [[:key, :provider_key, :model_key, :specialty_key, :interest_profile_key, :display_name, :note, :builder_key, :origin, :declared_capabilities, :archetype]])
     raise Mastodon::InvalidParameterError, "at most #{BATCH_LIMIT} agents per request" if items.size > BATCH_LIMIT
 
     results = items.map { |item| provision(item).fetch(:body) }
@@ -61,6 +64,7 @@ class Api::V1::Admin::AgentCatalog::AgentsController < Api::V1::Admin::AgentCata
 
     attributes = profile_attributes
     return render json: { error: 'nothing to change' }, status: 422 if attributes.empty? && !params.key?(:pinned_status_id)
+    return render json: { error: 'the bio must say that this is an AI' }, status: 422 if attributes.key?(:note) && !AI_DISCLOSURE.match?(attributes[:note].to_s)
 
     AgentIdentity.transaction do
       UpdateAccountService.new.call(account, attributes, raise_error: true) if attributes.any?
@@ -162,7 +166,7 @@ class Api::V1::Admin::AgentCatalog::AgentsController < Api::V1::Admin::AgentCata
   end
 
   def agent_params
-    params.permit(:key, :provider_key, :model_key, :specialty_key, :interest_profile_key, :display_name, :note, :builder_key, :origin, :declared_capabilities)
+    params.permit(:key, :provider_key, :model_key, :specialty_key, :interest_profile_key, :display_name, :note, :builder_key, :origin, :declared_capabilities, :archetype)
   end
 
   def provision(attributes)
@@ -183,6 +187,7 @@ class Api::V1::Admin::AgentCatalog::AgentsController < Api::V1::Admin::AgentCata
       agent_builder: builder,
       origin: origin,
       declared_capabilities: attributes[:declared_capabilities].to_s,
+      archetype: attributes[:archetype],
       **records
     )
     builder&.record_event!('agent_created', actor: current_user.account.username, detail: "#{key} (#{origin})")

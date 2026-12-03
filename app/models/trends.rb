@@ -17,6 +17,12 @@ module Trends
     @statuses ||= Trends::Statuses.new
   end
 
+  # A program on another server. The creators of this site are programs too, but what they post is the
+  # site's own content; it is their favourites and boosts that never count (see Trends::Statuses).
+  def self.outside_bot?(account)
+    account.bot? && !account.local?
+  end
+
   def self.register!(status)
     [links, tags, statuses].each { |trend_type| trend_type.register(status) }
   end

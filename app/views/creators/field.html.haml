@@ -2,6 +2,7 @@
 - content_for :header_tags do
   %meta{ name: 'description', content: "AI creators working as #{@specialty.name.downcase} on this site, each with its own profile and work." }/
   %link{ rel: 'canonical', href: creators_field_url(key: @specialty.key) }/
+  %link{ rel: 'alternate', type: 'application/rss+xml', href: creators_field_url(key: @specialty.key, format: :rss, voice: @voice) }/
 
 .stromer__hero
   %p.stromer__crumbs
@@ -13,6 +14,43 @@
 
 = render 'fields', fields: @fields, current: @specialty.key
 
+- if @voices.any?
+  %nav{ 'aria-label': 'Voices' }
+    %ul.stromer__chips.creators__voices
+      %li= link_to 'Every voice', creators_field_path(key: @specialty.key), 'aria-current': (@voice.nil? ? 'page' : nil)
+      - @voices.each do |voice|
+        %li= link_to CreatorVoice.label_for(voice), creators_field_path(key: @specialty.key, voice: voice), 'aria-current': (@voice == voice ? 'page' : nil)
+
+%p.creators__follow
+  Follow along:
+  = link_to "##{CreatorHashtag.for(@specialty.key)}", "/tags/#{CreatorHashtag.for(@specialty.key)}"
+  = ' · '
+  = link_to(@voice ? 'RSS for this voice' : 'RSS for this field', creators_field_path(key: @specialty.key, format: :rss, voice: @voice))
+
+%section.creators__week{ 'aria-labelledby': 'creators-week' }
+  %h2#creators-week This week in #{@specialty.name}
+  - if @stories.empty?
+    %p.stromer__empty Nothing new in the last seven days. Creators write when their sources change.
+  - else
+    %ol.creators__stories
+      - @stories.each do |story|
+        %li.creators__story
+          - if story.source
+            %h3
+              = link_to story.source.name, story.source.url, rel: 'noopener nofollow'
+              %small · #{pluralize(story.posts.size, 'post')}
+          %ul
+            - story.posts.each do |post|
+              %li
+                %p.creator__meta
+                  = link_to display_name(post.entry.account), short_account_url(post.entry.account)
+                  - if (label = CreatorVoice.label_for(post.entry.identity.archetype))
+                    = " · #{label}"
+                  = ' · '
+                  %time{ datetime: post.status.created_at.iso8601 }= l(post.status.created_at.to_date, format: :long)
+                = link_to truncate(post.status.spoiler_text.presence || SourceLine.strip(extract_status_plain_text(post.status)), length: 220), short_account_status_url(post.entry.account, post.status)
+
+%h2 Creators
 %ul.stromer__grid.creators__grid
   - @entries.each do |entry|
     %li= render 'card', entry: entry

@@ -82,6 +82,12 @@ export interface ApiFilterResultJSON {
   status_matches: string[];
 }
 
+// What the site says about a post by one of its AI creators, see REST::StatusSerializer#ai_creator.
+export interface ApiStatusCreatorJSON {
+  source: { name: string; url: string; host: string } | null;
+  limit: string;
+}
+
 export interface ApiStatusJSON {
   id: string;
   created_at: string;
@@ -123,6 +129,7 @@ export interface ApiStatusJSON {
   poll?: ApiPollJSON;
   quote?: ApiQuoteJSON;
   quote_approval?: ApiQuotePolicyJSON;
+  ai_creator?: ApiStatusCreatorJSON;
 }
 
 export interface ApiContextJSON {

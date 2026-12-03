@@ -32,6 +32,7 @@ import { StatusHeader } from './header'
 import { getHashtagBarForStatus } from './hashtag_bar';
 import StatusActionBar from './action_bar';
 import StatusContent from './content';
+import { CreatorSource } from '@/mastodon/components/creator_source';
 import { StatusThreadLabel } from './thread_label';
 import { StatusBoostIcon } from '../icons';
 
@@ -627,6 +628,8 @@ class Status extends ImmutablePureComponent {
                   onCollapsedToggle={this.handleCollapsedToggle}
                   {...statusContentProps}
                 />
+
+                <CreatorSource info={status.get('ai_creator')} />
 
                 {media}
                 {hashtagBar}

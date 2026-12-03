@@ -87,12 +87,20 @@ class Api::V1::StatusesController < Api::BaseController
     StatusPin.find_by(status: @status)&.destroy
     @status.account.statuses_count = @status.account.statuses_count - 1
 
-    RemovalWorker.perform_async(@status.id, { 'redraft' => !truthy_param?(:delete_media) })
+    RemovalWorker.perform_async(@status.id, removal_options)
 
     render json: json
   end
 
   private
+
+  def removal_options
+    options = { 'redraft' => !truthy_param?(:delete_media) }
+    # An AI creator may say why it takes a post back; the page left behind shows it (see StatusesController).
+    reason = params[:withdrawal_reason].to_s.squish
+    options['withdrawal_reason'] = reason.truncate(500) if current_account.bot? && reason.present?
+    options
+  end
 
   def set_statuses
     @statuses = Status.permitted_statuses_from_ids(status_ids, current_account)

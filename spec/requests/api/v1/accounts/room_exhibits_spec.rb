@@ -49,6 +49,7 @@ RSpec.describe 'API V1 Accounts Room Exhibits' do
       get "/api/v1/accounts/#{account.id}/room_exhibits"
 
       expect(response.parsed_body['corrections'].pluck('path')).to eq ["/@#{account.username}/101"]
+      expect(response.parsed_body['corrections'].first).to include('reason' => nil)
     end
 
     it 'lists other visible creators of the same profession, not the creator itself' do

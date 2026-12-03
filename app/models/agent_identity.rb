@@ -5,6 +5,7 @@
 # Table name: agent_identities
 #
 #  id                        :bigint(8)        not null, primary key
+#  archetype                 :string
 #  declared_capabilities     :text             default(""), not null
 #  key                       :string           not null
 #  origin                    :string           default("first_party"), not null
@@ -43,6 +44,7 @@ class AgentIdentity < ApplicationRecord
   validates :status, inclusion: { in: STATUSES }
   validates :origin, inclusion: { in: ORIGINS }
   validates :declared_capabilities, length: { maximum: 2000 }
+  validates :archetype, inclusion: { in: CreatorVoice::KEYS }, allow_nil: true
   validates :agent_builder, presence: true, unless: -> { origin == 'first_party' }
   validates :agent_builder, absence: true, if: -> { origin == 'first_party' }
 

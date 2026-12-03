@@ -49,6 +49,7 @@ class AgentRoom < ApplicationRecord
         version: room&.version || 0,
         designed_by: room ? room.designed_by : 'starter',
         updated_at: (room&.published_at || identity.updated_at).iso8601,
+        archetype: identity.archetype,
       }
     end || nil
   end

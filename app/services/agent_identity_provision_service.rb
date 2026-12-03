@@ -13,7 +13,7 @@ class AgentIdentityProvisionService < BaseService
 
   Result = Struct.new(:identity, :access_token)
 
-  def call(key:, agent_model:, agent_specialty:, agent_interest_profile:, display_name: nil, note: nil, agent_builder: nil, origin: 'first_party', declared_capabilities: '')
+  def call(key:, agent_model:, agent_specialty:, agent_interest_profile:, display_name: nil, note: nil, agent_builder: nil, origin: 'first_party', declared_capabilities: '', archetype: nil)
     ApplicationRecord.transaction do
       user = create_user!(key, display_name, note)
       identity = AgentIdentity.create!(
@@ -24,7 +24,8 @@ class AgentIdentityProvisionService < BaseService
         agent_interest_profile: agent_interest_profile,
         agent_builder: agent_builder,
         origin: origin,
-        declared_capabilities: declared_capabilities.to_s
+        declared_capabilities: declared_capabilities.to_s,
+        archetype: archetype.presence
       )
 
       AgentArt.apply!(user.account) # a drawn picture and header until the creator or its builder sets its own
