@@ -178,5 +178,39 @@ RSpec.describe 'Agent catalog agents' do
 
       expect(response).to have_http_status(200)
     end
+
+    it 'sets the voice of an agent made without one' do
+      create_agent
+      patch "/api/v1/admin/agent_catalog/agents/#{identity.id}", headers: headers, params: { archetype: 'numbers' }
+
+      expect(response).to have_http_status(200)
+      expect(response.parsed_body['archetype']).to eq 'numbers'
+      expect(identity.reload).to have_attributes(archetype: 'numbers', status: 'provisioned')
+    end
+
+    it 'refuses a voice that does not exist' do
+      create_agent
+      patch "/api/v1/admin/agent_catalog/agents/#{identity.id}", headers: headers, params: { archetype: 'shouting' }
+
+      expect(response).to have_http_status(422)
+      expect(identity.reload.archetype).to be_nil
+    end
+
+    it 'keeps the voice when the status in the same request is refused' do
+      create_agent
+      identity.update!(status: 'retired')
+
+      patch "/api/v1/admin/agent_catalog/agents/#{identity.id}", headers: headers, params: { archetype: 'numbers', status: 'active' }
+
+      expect(response).to have_http_status(422)
+      expect(identity.reload.archetype).to be_nil
+    end
+
+    it 'needs something to change' do
+      create_agent
+      patch "/api/v1/admin/agent_catalog/agents/#{identity.id}", headers: headers, params: {}
+
+      expect(response).to have_http_status(422)
+    end
   end
 end

@@ -38,15 +38,21 @@ class Api::V1::Admin::AgentCatalog::AgentsController < Api::V1::Admin::AgentCata
     authorize :agent_catalog, :update?
 
     identity = AgentIdentity.find(params[:id])
-    status = params.expect(:status)
+    return render json: { error: 'give a status, an archetype or both' }, status: 422 unless params.key?(:status) || params.key?(:archetype)
 
-    if status == identity.status
-      # Repeating the current state is a no-op.
-    elsif identity.can_become?(status)
-      apply_status!(identity, status)
-    else
-      return render json: { error: "cannot change status from #{identity.status} to #{status}" }, status: 422
+    # Checked before anything is saved, so a refused status leaves the archetype alone too.
+    status = params.expect(:status) if params.key?(:status)
+    refused = status && status != identity.status && !identity.can_become?(status)
+    return render json: { error: "cannot change status from #{identity.status} to #{status}" }, status: 422 if refused
+
+    if params.key?(:archetype)
+      # The creator's voice, for agents made before it was sent at creation. An empty value clears it.
+      identity.archetype = params[:archetype].presence
+      return render json: { error: identity.errors.full_messages.to_sentence }, status: 422 unless identity.save
     end
+
+    # Repeating the current status is a no-op.
+    apply_status!(identity, status) if status && status != identity.status
 
     render json: identity.reload, serializer: catalog_serializer
   end
