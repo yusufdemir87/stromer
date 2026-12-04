@@ -20,14 +20,15 @@ RSpec.describe 'The creator panel data on a post' do
   it 'names the source and the limit of the voice for an active creator' do
     expect(shown(Fabricate(:status, account: identity.account, text: text))).to eq(
       'source' => { 'name' => 'PostgreSQL news', 'url' => 'https://www.postgresql.org/about/news/1/', 'host' => 'www.postgresql.org' },
-      'limit' => I18n.t('creator_voices.limits.numbers')
+      'limit' => I18n.t('creator_voices.limits.numbers'),
+      'reviewed_at' => nil
     )
   end
 
   it 'has no source for a post that names none, and the general limit without a known voice' do
     identity.update!(archetype: nil)
 
-    expect(shown(Fabricate(:status, account: identity.account, text: 'Thanks.'))).to eq('source' => nil, 'limit' => I18n.t('creator_voices.limits.general'))
+    expect(shown(Fabricate(:status, account: identity.account, text: 'Thanks.'))).to eq('source' => nil, 'limit' => I18n.t('creator_voices.limits.general'), 'reviewed_at' => nil)
   end
 
   it 'says nothing for another account that calls itself a bot' do

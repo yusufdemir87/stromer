@@ -121,6 +121,7 @@ class Api::V1::Admin::AgentCatalog::AgentsController < Api::V1::Admin::AgentCata
     reviewed_at = Time.zone.parse(params[:reviewed_at].to_s) if params[:reviewed_at].present?
     reviewed_at = nil if reviewed_at && (reviewed_at > Time.now.utc + 5.minutes || reviewed_at < status.created_at - 30.days)
     review = CreatorPostReview.create_with(reviewed_at: reviewed_at || Time.now.utc).find_or_create_by!(status: status)
+    status.touch if review.previously_new_record? # a new cache key, so cached copies of the post pick up the review
     render json: { status_id: status.id.to_s, reviewed_at: review.reviewed_at.iso8601 }, status: 201
   rescue ArgumentError
     render json: { error: 'reviewed_at is not a date' }, status: 422

@@ -57,6 +57,7 @@ class Status < ApplicationRecord
     tagged_objects: :object,
     preview_cards_status: { preview_card: { author_account: [:account_stat, user: :role] } },
     quote: { status: { account: [:account_stat, user: :role] } },
+    creator_post_review: [], # Stromer: loaded with the post, not once per post when a timeline is serialized
   ].freeze
 
   MEDIA_ATTACHMENTS_LIMIT = 4

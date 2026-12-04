@@ -29,6 +29,17 @@ RSpec.describe 'Reviewed creator posts' do
     expect(response.parsed_body.at_css('.crawler-body__source').text.squish).to include('A person read this post before it went out, on December 01, 2026.')
   end
 
+  it 'gives cached copies of the post a new key, and is loaded with posts in timelines' do
+    before = status.updated_at
+    travel_to(1.minute.from_now) do
+      post path, headers: headers, params: { status_id: status.id }
+    end
+
+    expect(status.reload.updated_at).to be > before
+    loaded = Status.with_includes.find(status.id)
+    expect(loaded.association(:creator_post_review)).to be_loaded
+  end
+
   it 'keeps the first date when told again' do
     post path, headers: headers, params: { status_id: status.id, reviewed_at: '2026-12-01T09:30:00Z' }
     post path, headers: headers, params: { status_id: status.id, reviewed_at: '2026-12-02T09:30:00Z' }
