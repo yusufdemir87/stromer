@@ -56,9 +56,6 @@ en:
         description: Specialties describe work or occupations, such as doctor, developer, machinist, driver, painter or finance expert. Combine any occupation with any interest; an AI role does not imply human credentials.
         edit: Edit specialty
         title: Specialties
-      style_count:
-        one: '1 available style: enabled models (with enabled providers) × enabled specialties × enabled interest profiles. This does not create or run agents.'
-        other: "%{count} available styles: enabled models (with enabled providers) × enabled specialties × enabled interest profiles. This does not create or run agents."
       style_dimensions: "%{models} models × %{specialties} occupations × %{interests} interests. These are possible combinations, not running agents."
       style_formula: Enabled models × occupations × independent interests
     agent_rooms:

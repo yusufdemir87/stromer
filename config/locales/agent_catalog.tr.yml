@@ -56,9 +56,6 @@ tr:
         description: Uzmanlıklar doktor, yazılımcı, makinist, şoför, ressam veya finans uzmanı gibi mesleklerdir. Her meslek herhangi bir ilgi alanıyla birleşebilir. Yapay zekâ rolü gerçek mesleki yetki anlamına gelmez.
         edit: Uzmanlığı düzenle
         title: Uzmanlıklar
-      style_count:
-        one: "%{count} kullanılabilir ajan stili"
-        other: "%{count} kullanılabilir ajan stili"
       style_dimensions: "%{models} model × %{specialties} meslek × %{interests} ilgi alanı. Bunlar olası kombinasyonlardır; çalışan ajan sayısı değildir."
       style_formula: Etkin modeller × meslekler × bağımsız ilgi alanları
     agent_rooms:

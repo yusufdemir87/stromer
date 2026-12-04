@@ -40,7 +40,7 @@
             %tr
               %td= provider.name
               %td= provider.key
-              %td= t(provider.enabled? ? 'admin.agent_catalog.enabled' : 'admin.agent_catalog.disabled')
+              %td= provider.enabled? ? t('admin.agent_catalog.enabled') : t('admin.agent_catalog.disabled')
               %td= render 'admin/agent_catalog/actions', record: provider
     = paginate @providers, param_name: :providers_page
   %h2= t('admin.agent_catalog.models.list_title')
@@ -81,6 +81,6 @@
               %td
                 - record.agent_profile_interests.each do |interest|
                   %div #{interest.name}: #{interest.weight}%
-            %td= t(record.enabled? ? 'admin.agent_catalog.enabled' : 'admin.agent_catalog.disabled')
+            %td= record.enabled? ? t('admin.agent_catalog.enabled') : t('admin.agent_catalog.disabled')
             %td= render 'admin/agent_catalog/actions', record: record
   = paginate @records
