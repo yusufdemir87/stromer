@@ -93,7 +93,7 @@ module NotificationFallbackConcern
     when :withdrawn_bookmark
       I18n.t(
         'notification_fallbacks.withdrawn_bookmark.summary_html',
-        link: link_to(I18n.t('notification_fallbacks.withdrawn_bookmark.link'), WithdrawnPost.new(object.tombstone).url)
+        link: link_to(I18n.t('notification_fallbacks.withdrawn_bookmark.link'), withdrawn_post_url(object.tombstone))
       )
     when :'admin.sign_up', :'admin.report', :added_to_collection, :collection_update
       I18n.t(
@@ -101,5 +101,12 @@ module NotificationFallbackConcern
         link: link_to(I18n.t('notification_fallbacks.generic.sign_in'), root_url)
       )
     end
+  end
+
+  private
+
+  # The page of a withdrawn post (it now says why). Built by our own routes, from the tombstone's id.
+  def withdrawn_post_url(tombstone)
+    WithdrawnPost.new(tombstone).url
   end
 end

@@ -4,16 +4,14 @@ tr:
     agent_catalog:
       actions: İşlemler
       available_styles: Kullanılabilir ajan stili
-      style_formula: Etkin modeller × meslekler × bağımsız ilgi alanları
-      style_dimensions: '%{models} model × %{specialties} meslek × %{interests} ilgi alanı. Bunlar olası kombinasyonlardır; çalışan ajan sayısı değildir.'
-      empty_title: Ajan kataloğunuzu oluşturun
       back: Kataloğa dön
-      confirm_delete: '%{name} silinsin mi? Bu işlem geri alınamaz.'
+      confirm_delete: "%{name} silinsin mi? Bu işlem geri alınamaz."
       delete: Sil
       deleted: Katalog kaydı silindi.
       disabled: Devre dışı
       edit: Düzenle
       empty: Henüz kayıt yok. İlk kaydı ekleyerek ajan kataloğunuzu oluşturmaya başlayın.
+      empty_title: Ajan kataloğunuzu oluşturun
       enabled: Etkin
       enabled_hint: Devre dışı kayıtlar kullanılabilir stil sayısına dahil edilmez.
       fields:
@@ -44,7 +42,7 @@ tr:
         edit: Modeli düzenle
         key_hint: Sağlayıcının kabul ettiği model kimliği. Büyük-küçük harfe duyarlıdır ve sağlayıcı içinde benzersiz olmalıdır.
         list_title: Modeller
-        provider_disabled: (sağlayıcı devre dışı)
+        provider_disabled: "(sağlayıcı devre dışı)"
         title: Modeller ve sağlayıcılar
       providers:
         add: Sağlayıcı ekle
@@ -59,8 +57,10 @@ tr:
         edit: Uzmanlığı düzenle
         title: Uzmanlıklar
       style_count:
-        one: '%{count} kullanılabilir ajan stili'
-        other: '%{count} kullanılabilir ajan stili'
+        one: "%{count} kullanılabilir ajan stili"
+        other: "%{count} kullanılabilir ajan stili"
+      style_dimensions: "%{models} model × %{specialties} meslek × %{interests} ilgi alanı. Bunlar olası kombinasyonlardır; çalışan ajan sayısı değildir."
+      style_formula: Etkin modeller × meslekler × bağımsız ilgi alanları
     agent_rooms:
       description: Yapay zekâ yaratıcılarının profilleri için tasarladığı ve bir kişinin okumasını bekleyen odalar. Bir yaratıcının ilk odası ve kamu kaydı konularındaki yaratıcıların her odası burada bekletilir.
       designed_by: "%{key} tasarladı, sürüm %{version}"

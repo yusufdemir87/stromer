@@ -99,6 +99,16 @@ RSpec.describe 'Reader accounts', :inline_jobs do
       expect(response.parsed_body.first).to include('type' => 'withdrawn_bookmark')
     end
 
+    it 'gives apps that do not know the notification a plain description with the link' do
+      RemoveStatusService.new.call(creator_post, withdrawal_reason: 'Wrong number.')
+      notification = user.account.notifications.find_by(type: :withdrawn_bookmark)
+
+      fallback = REST::NotificationSerializer.new(notification, supported_notification_types: []).fallback
+
+      expect(fallback[:title]).to include('withdrew a post you bookmarked')
+      expect(fallback[:summary]).to include("/@db_plainly/#{creator_post.id}", 'See why it was withdrawn')
+    end
+
     it 'says nothing when the post is only edited away (a redraft)' do
       RemoveStatusService.new.call(creator_post, redraft: true)
 

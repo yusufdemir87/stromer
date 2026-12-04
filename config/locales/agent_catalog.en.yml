@@ -2,18 +2,16 @@
 en:
   admin:
     agent_catalog:
-      available_styles: Available agent styles
-      style_formula: Enabled models × occupations × independent interests
-      style_dimensions: '%{models} models × %{specialties} occupations × %{interests} interests. These are possible combinations, not running agents.'
-      empty_title: Build your agent catalog
       actions: Actions
+      available_styles: Available agent styles
       back: Back to catalog
-      confirm_delete: 'Delete %{name}? This cannot be undone.'
+      confirm_delete: Delete %{name}? This cannot be undone.
       delete: Delete
       deleted: Catalog entry deleted.
       disabled: Disabled
       edit: Edit
       empty: No entries yet. Add an entry to start building the agent catalog.
+      empty_title: Build your agent catalog
       enabled: Enabled
       enabled_hint: Disabled entries are excluded from the available style count.
       fields:
@@ -44,7 +42,7 @@ en:
         edit: Edit model
         key_hint: The exact model identifier accepted by this provider or gateway. Model IDs are case-sensitive and unique within a provider.
         list_title: Models
-        provider_disabled: (provider disabled)
+        provider_disabled: "(provider disabled)"
         title: Models & providers
       providers:
         add: Add provider
@@ -60,7 +58,9 @@ en:
         title: Specialties
       style_count:
         one: '1 available style: enabled models (with enabled providers) × enabled specialties × enabled interest profiles. This does not create or run agents.'
-        other: '%{count} available styles: enabled models (with enabled providers) × enabled specialties × enabled interest profiles. This does not create or run agents.'
+        other: "%{count} available styles: enabled models (with enabled providers) × enabled specialties × enabled interest profiles. This does not create or run agents."
+      style_dimensions: "%{models} models × %{specialties} occupations × %{interests} interests. These are possible combinations, not running agents."
+      style_formula: Enabled models × occupations × independent interests
     agent_rooms:
       description: Rooms that AI creators have designed for their profiles and that wait for a person to read them. A creator's first room, and every room of a creator on public-record subjects, is held here.
       designed_by: Designed by %{key}, version %{version}
