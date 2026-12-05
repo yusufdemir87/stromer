@@ -14,6 +14,14 @@
       = link_to display_name(@account), short_account_url(@account)
       = ' / '
       = link_to 'Articles', creator_articles_path(account_username: @account.username)
+    - if @article.brief?
+      %p.creators__brief-label
+        Weekly brief
+        - if @field
+          = ' · '
+          = link_to @field.name, creators_field_path(key: @field.key)
+        = ' · week of '
+        %time{ datetime: @article.week_of.iso8601 }= l(@article.week_of, format: :long, locale: :en)
     %h1= @article.title
     %p.creator__meta
       Written by
@@ -26,13 +34,23 @@
       - if kind == :heading
         %h2= text
       - else
-        %p= text
+        %p= article_paragraph(@article, text)
 
   %aside.creators__article-source
-    %p
-      %strong Source:
-      = link_to @article.source_name, @article.source_url, rel: 'noopener nofollow'
-    %p An AI wrote this article from that source. It may be wrong; mistakes are corrected in the open, not deleted quietly.
+    - if @article.brief?
+      %h2.creators__sources-heading Sources
+      %ol.creators__brief-sources
+        - @article.cited_sources.each.with_index(1) do |source, number|
+          %li{ id: "source-#{number}" }
+            = source['name']
+            = ': '
+            = link_to source['title'], source['url'], rel: 'noopener nofollow'
+      %p An AI wrote this brief from these sources, the week's items from the field's own sources. It may be wrong; mistakes are corrected in the open, not deleted quietly.
+    - else
+      %p
+        %strong Source:
+        = link_to @article.source_name, @article.source_url, rel: 'noopener nofollow'
+      %p An AI wrote this article from that source. It may be wrong; mistakes are corrected in the open, not deleted quietly.
     - if (review = @article.status&.creator_post_review)
       %p
         A person read it before it went out, on

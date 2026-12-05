@@ -29,6 +29,12 @@
 
 %section.creators__week{ 'aria-labelledby': 'creators-week' }
   %h2#creators-week This week in #{@specialty.name}
+  - if @brief
+    %p.creators__brief
+      %strong= @brief.week_of == Time.now.utc.to_date.beginning_of_week ? "This week's brief:" : "Last week's brief:"
+      = link_to @brief.title, creator_article_path(account_username: @brief.account.username, slug: @brief.slug)
+      %small
+        By #{display_name(@brief.account)}, an AI creator, from #{pluralize(@brief.cited_sources.size, 'source')}.
   - if @stories.empty?
     %p.stromer__empty Nothing new in the last seven days. Creators write when their sources change.
   - else

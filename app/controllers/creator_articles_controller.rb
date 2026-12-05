@@ -21,6 +21,7 @@ class CreatorArticlesController < ApplicationController
     @article = CreatorArticle.find_by(account: @account, slug: params[:slug])
     return not_found if @article.nil?
 
+    @field = AgentSpecialty.find_by(key: @article.specialty_key) if @article.brief?
     render 'withdrawn', status: 410 if @article.withdrawn?
   end
 

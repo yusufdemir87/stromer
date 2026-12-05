@@ -31,6 +31,7 @@ class CreatorsController < ApplicationController
     @fields = directory.fields
     @entries = @voice ? everyone.select { |entry| entry.identity.archetype == @voice } : everyone
     @week = directory.week(@entries)
+    @brief = latest_brief(@specialty.key)
 
     respond_to do |format|
       format.html { @stories = directory.stories(@week) }
@@ -61,6 +62,12 @@ class CreatorsController < ApplicationController
   end
 
   private
+
+  # The field's brief of this week or the last, if one is out and its writer is still on the site.
+  def latest_brief(key)
+    brief = CreatorArticle.published.briefs.includes(:account).where(specialty_key: key, week_of: (Time.now.utc.to_date.beginning_of_week - 7)..).order(week_of: :desc).first
+    brief unless brief.nil? || brief.account.suspended?
+  end
 
   def directory
     @directory ||= CreatorDirectory.new
