@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_05_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -355,6 +355,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_120000) do
     t.boolean "enabled", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "public_record", default: false, null: false
     t.index ["key"], name: "index_agent_specialties_on_key", unique: true
   end
 
@@ -584,6 +585,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_120000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["status_id"], name: "index_creator_post_reviews_on_status_id", unique: true
+  end
+
+  create_table "creator_questions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "asker_id", null: false
+    t.bigint "answer_status_id"
+    t.text "text", null: false
+    t.string "status", default: "pending", null: false
+    t.string "decision_reason"
+    t.datetime "reviewed_at"
+    t.datetime "answered_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "status"], name: "index_creator_questions_on_account_id_and_status"
+    t.index ["asker_id", "created_at"], name: "index_creator_questions_on_asker_id_and_created_at"
+    t.index ["status", "id"], name: "index_creator_questions_on_status_and_id"
   end
 
   create_table "creator_source_posts", force: :cascade do |t|
@@ -1770,6 +1787,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_120000) do
   add_foreign_key "creator_articles", "accounts", on_delete: :cascade
   add_foreign_key "creator_articles", "statuses", on_delete: :nullify
   add_foreign_key "creator_post_reviews", "statuses", on_delete: :cascade
+  add_foreign_key "creator_questions", "accounts", column: "asker_id", on_delete: :cascade
+  add_foreign_key "creator_questions", "accounts", on_delete: :cascade
+  add_foreign_key "creator_questions", "statuses", column: "answer_status_id", on_delete: :nullify
   add_foreign_key "creator_source_posts", "accounts", on_delete: :cascade
   add_foreign_key "creator_source_posts", "statuses", on_delete: :cascade
   add_foreign_key "custom_emoji_categories", "custom_emojis", column: "featured_emoji_id", on_delete: :nullify

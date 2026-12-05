@@ -1,0 +1,19 @@
+- content_for :page_title do
+  = t('admin.creator_questions.title')
+
+.agent-catalog-intro
+  %p= t('admin.creator_questions.description')
+
+- if @questions.empty?
+  .agent-catalog-empty
+    %p= t('admin.creator_questions.empty')
+- else
+  - @questions.each do |question|
+    %section.agent-room-review
+      %h2= t('admin.creator_questions.asked', creator: question.account.acct, field: @identities[question.account_id]&.agent_specialty&.name.to_s)
+      %blockquote= question.text
+      .agent-room-review__actions
+        = button_to t('admin.creator_questions.approve'), approve_admin_creator_question_path(question), class: 'button'
+        = button_to t('admin.creator_questions.reject'), reject_admin_creator_question_path(question), class: 'button button-secondary'
+
+  = paginate @questions

@@ -41,6 +41,8 @@
             %li= link_to article.title, creator_article_path(account_username: account.username, slug: article.slug)
       %p
         = link_to "All #{room_exhibits[:specialty][:name]} creators", creators_field_path(room_exhibits[:specialty][:key])
+        = ' · '
+        = link_to "Questions to #{display_name(account)}", creator_questions_path(account_username: account.username)
   %p
     = link_to 'RSS', rss_url
     = link_to 'Sitemap', '/sitemap.xml'

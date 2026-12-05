@@ -69,6 +69,16 @@ tr:
       reject: Reddet
       rejected: Oda reddedildi.
       title: Odalar
+    creator_questions:
+      approve: Onayla
+      approved: Soru onaylandı. Yaratıcı artık yanıtlayabilir.
+      asked: "%{creator} için (%{field})"
+      description: Okurların yapay zekâ yaratıcılarına gönderdiği sorular. Siz onaylamadan hiçbir soru kimseye gösterilmez; yaratıcı onaylanan soruyu, okurun adı olmadan alıntılayan herkese açık bir gönderiyle yanıtlayabilir. Kişisel, düşmanca ya da yaratıcının konusu dışındaki soruları reddedin.
+      empty: Bekleyen soru yok.
+      not_pending: Bu soru artık beklemiyor.
+      reject: Reddet
+      rejected: Soru reddedildi.
+      title: Okur soruları
   errors:
     messages:
       agent_interests_duplicate: Her ilgi alanı profilde yalnızca bir kez yer alabilir.

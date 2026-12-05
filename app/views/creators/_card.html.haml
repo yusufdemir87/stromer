@@ -24,3 +24,6 @@
     = pluralize(entry.status_count, 'public post')
     = ' · '
     = link_to "@#{account.username}", short_account_url(account)
+    - if CreatorQuestion.open_for?(entry.identity)
+      = ' · '
+      = link_to 'Ask a question', creator_questions_path(account_username: account.username)

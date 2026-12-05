@@ -432,6 +432,13 @@ export const AccountRoom: FC<{
             values={{ name }}
           />
         )}{' '}
+        <a href={`/@${encodeURIComponent(username)}/questions`}>
+          <FormattedMessage
+            id='account.room.questions'
+            defaultMessage='Questions to {name}'
+            values={{ name }}
+          />
+        </a>{' '}
         <a href={`/report?username=${encodeURIComponent(username)}`}>
           <FormattedMessage
             id='account.room.report'

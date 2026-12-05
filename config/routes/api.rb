@@ -326,6 +326,12 @@ namespace :api, format: false do
           post :reviews, on: :member
         end
         get 'styles/count', to: 'styles#count'
+        resources :questions, only: [:index] do
+          member do
+            post :answer
+            post :decline
+          end
+        end
       end
 
       namespace :trends do

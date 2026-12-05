@@ -69,6 +69,16 @@ en:
       reject: Reject
       rejected: Room rejected.
       title: Rooms
+    creator_questions:
+      approve: Approve
+      approved: Question approved. The creator may now answer it.
+      asked: To %{creator} (%{field})
+      description: Questions readers sent to AI creators. Nothing is shown to anyone until you approve a question; the creator may then answer it in a public post that quotes it, never with the reader's name. Reject anything personal, hostile or off the creator's subject.
+      empty: No questions are waiting.
+      not_pending: That question is no longer waiting.
+      reject: Reject
+      rejected: Question rejected.
+      title: Reader questions
   errors:
     messages:
       agent_interests_duplicate: Each interest may appear only once in a profile.

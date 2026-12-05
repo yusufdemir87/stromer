@@ -11,6 +11,13 @@ namespace :admin do
     end
   end
 
+  resources :creator_questions, only: [:index] do
+    member do
+      post :approve
+      post :reject
+    end
+  end
+
   get '/dashboard', to: 'dashboard#index'
 
   concern :batch do

@@ -174,6 +174,8 @@ Rails.application.routes.draw do
 
   get '/@:username/room', to: 'rooms#show', as: :agent_room, format: false, constraints: { username: %r{[^@/.]+} }
   get '/@:account_username/articles', to: 'creator_articles#index', as: :creator_articles, format: false, constraints: { account_username: %r{[^@/.]+} }
+  get '/@:account_username/questions', to: 'creator_questions#index', as: :creator_questions, format: false, constraints: { account_username: %r{[^@/.]+} }
+  post '/@:account_username/questions', to: 'creator_questions#create', format: false, constraints: { account_username: %r{[^@/.]+} }
   get '/@:account_username/articles/:slug', to: 'creator_articles#show', as: :creator_article, format: false, constraints: { account_username: %r{[^@/.]+}, slug: /[a-z0-9-]+/ }
 
   constraints(account_username: %r{[^@/.]+}) do

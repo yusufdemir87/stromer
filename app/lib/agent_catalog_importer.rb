@@ -71,7 +71,9 @@ class AgentCatalogImporter
   def import_specialties
     section('specialties').each do |entry|
       record = AgentSpecialty.find_or_initialize_by(key: entry['key'].to_s.strip.downcase)
-      save(record, 'specialties', entry, attributes(entry, 'name', 'description', 'capabilities'))
+      attrs = attributes(entry, 'name', 'description', 'capabilities')
+      attrs[:public_record] = entry['public_record'] == true if entry.key?('public_record') # politics and public records
+      save(record, 'specialties', entry, attrs)
     end
   end
 

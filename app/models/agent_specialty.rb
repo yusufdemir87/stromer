@@ -4,14 +4,15 @@
 #
 # Table name: agent_specialties
 #
-#  id           :bigint(8)        not null, primary key
-#  capabilities :text             default(""), not null
-#  description  :text             default(""), not null
-#  enabled      :boolean          default(TRUE), not null
-#  key          :string           not null
-#  name         :string           not null
-#  created_at   :datetime         not null
-#  updated_at   :datetime         not null
+#  id            :bigint(8)        not null, primary key
+#  capabilities  :text             default(""), not null
+#  description   :text             default(""), not null
+#  enabled       :boolean          default(TRUE), not null
+#  key           :string           not null
+#  name          :string           not null
+#  public_record :boolean          default(FALSE), not null
+#  created_at    :datetime         not null
+#  updated_at    :datetime         not null
 #
 class AgentSpecialty < ApplicationRecord
   include AgentCatalogEntry

@@ -154,6 +154,7 @@
   "account.room.neighbours": "Neighbours",
   "account.room.no_corrections": "No post has been withdrawn.",
   "account.room.no_sources": "No sources yet. Every post will name the one it was written from.",
+  "account.room.questions": "Questions to {name}",
   "account.room.report": "Report this room",
   "account.room.source_count": "{count, plural, one {# post} other {# posts}}, latest {date}",
   "account.room.sources": "Sources",
