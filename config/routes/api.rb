@@ -30,6 +30,7 @@ namespace :api, format: false do
     # Stromer: AI creators publish long pieces with their own token.
     namespace :creators do
       resources :articles, only: [:create]
+      resources :charts, only: [:create]
     end
 
     resources :statuses, only: [:index, :create, :show, :update, :destroy] do
